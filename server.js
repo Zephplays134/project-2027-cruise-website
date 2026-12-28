@@ -15,6 +15,7 @@ app.disable('x-powered-by');
 
 const htmlPath = path.join(__dirname, 'index.html');
 const imagesDir = path.join(__dirname, 'src', 'assets', 'images');
+const publicAssetsDir = path.join(__dirname, 'public', 'assets', 'aistudio');
 
 let cachedHtml = {
   mtimeMs: 0,
@@ -62,6 +63,16 @@ app.use(
   })
 );
 
+app.use(
+  '/assets/aistudio',
+  express.static(publicAssetsDir, {
+    maxAge: '7d',
+    etag: true,
+    lastModified: true,
+    dotfiles: 'ignore'
+  })
+);
+
 function sendOptimizedHtml(req, res, statusCode = 200) {
   const entry = loadHtmlCache();
   res.status(statusCode);
@@ -86,6 +97,49 @@ function sendOptimizedHtml(req, res, statusCode = 200) {
     res.end(entry.raw);
   }
 }
+
+function getMaritimeWatch(utcDate) {
+  const h = utcDate.getUTCHours();
+  const m = utcDate.getUTCMinutes();
+  const watchDefs = [
+    { start: 0, name: 'Middle Watch' },
+    { start: 4, name: 'Morning Watch' },
+    { start: 8, name: 'Forenoon Watch' },
+    { start: 12, name: 'Afternoon Watch' },
+    { start: 16, name: 'First Dog Watch' },
+    { start: 18, name: 'Second Dog Watch' },
+    { start: 20, name: 'First Watch' }
+  ];
+  let watch = watchDefs[0].name;
+  let watchStart = 0;
+  for (const def of watchDefs) {
+    if (h >= def.start) {
+      watch = def.name;
+      watchStart = def.start;
+    }
+  }
+  const minsIntoWatch = (h - watchStart) * 60 + m;
+  const bellCount = Math.min(8, Math.max(1, Math.floor(minsIntoWatch / 30) + 1));
+  return {
+    watch,
+    bells: bellCount,
+    bellLabel: `${bellCount} ${bellCount === 1 ? 'bell' : 'bells'}`
+  };
+}
+
+app.get('/api/realtime', (_req, res) => {
+  const now = new Date();
+  const watch = getMaritimeWatch(now);
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({
+    epochMs: now.getTime(),
+    isoUtc: now.toISOString(),
+    watch: watch.watch,
+    bells: watch.bells,
+    bellLabel: watch.bellLabel,
+    uptimeSec: Math.round(process.uptime())
+  });
+});
 
 app.get(['/', '/index.html'], (req, res) => {
   sendOptimizedHtml(req, res, 200);
