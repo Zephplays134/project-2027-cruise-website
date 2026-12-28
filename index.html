@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cruise Ship Simulator: Project 2027 | Tableboard Studios</title>
+<meta name="description" content="Official Project 2027 website. Tableboard Studios is building Cruise Ship Simulator: Project 2027, a major revamp with realistic maritime simulation, safety systems, and a 100x smarter, faster engine.">
+<style>
+  :root{
+    --bg:#04121f; --bg2:#07253c; --panel:#0a2f4a; --line:#134a6d;
+    --text:#dceaf5; --dim:#8fb2c9; --accent:#38c8f5; --accent2:#ffd166;
+    --ok:#4ade80; --danger:#ff6b6b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  a{color:var(--accent);text-decoration:none}
+  h1,h2,h3{line-height:1.2}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(4,18,31,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:.5px;color:#fff}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:14px;flex-wrap:wrap}
+  .nav-links a{color:var(--dim);font-size:.9rem}
+  .nav-links a:hover{color:var(--accent)}
+
+  /* HERO */
+  header.hero{min-height:92vh;display:flex;align-items:center;position:relative;background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(56,200,245,.18), transparent),
+    linear-gradient(180deg,#04121f 0%, #07253c 60%, #04121f 100%);}
+  .hero-inner{padding:120px 20px 60px;max-width:1080px;margin:0 auto;width:100%}
+  .badge{display:inline-block;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.4);color:var(--ok);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:700;letter-spacing:1px}
+  .hero h1{font-size:clamp(2.2rem,6vw,4rem);margin:18px 0 10px;color:#fff}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.sub{font-size:1.15rem;color:var(--dim);max-width:640px}
+  .cta-row{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;transition:.2s}
+  .btn.primary{background:var(--accent);color:#04121f}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(56,200,245,.35)}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .waves{position:absolute;bottom:0;left:0;right:0;height:80px;opacity:.5}
+
+  /* SECTIONS */
+  section{padding:70px 0;border-top:1px solid var(--line)}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:2px;font-size:.8rem;text-transform:uppercase}
+  section h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:8px 0 14px;color:#fff}
+  .lead{color:var(--dim);max-width:720px;font-size:1.05rem}
+  .verdict{display:inline-flex;align-items:center;gap:10px;margin:18px 0;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35);padding:10px 18px;border-radius:12px;font-size:1.05rem}
+  .verdict b{color:var(--ok)}
+
+  .grid{display:grid;gap:18px;margin-top:30px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.2s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .card h3{color:#fff;margin-bottom:8px;font-size:1.1rem}
+  .card p{color:var(--dim);font-size:.95rem}
+  .icon{font-size:1.8rem;margin-bottom:10px;display:block}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:30px}
+  .stat{background:linear-gradient(160deg,var(--panel),transparent);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .stat b{display:block;font-size:1.9rem;color:var(--accent)}
+  .stat span{color:var(--dim);font-size:.85rem}
+
+  /* TIMELINE */
+  .timeline{margin-top:30px;border-left:2px solid var(--line);padding-left:24px}
+  .t-item{position:relative;margin-bottom:26px}
+  .t-item::before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(56,200,245,.2)}
+  .t-item h3{color:#fff;font-size:1.05rem}
+  .t-item span{color:var(--accent);font-size:.85rem;font-weight:700}
+  .t-item p{color:var(--dim);font-size:.95rem}
+
+  /* SAFETY LIST */
+  .safety li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;list-style:none;color:var(--dim)}
+  .safety li b{color:#fff}
+
+  /* SEARCH */
+  .searchbox{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .searchbox form{display:flex;gap:10px;flex-wrap:wrap}
+  .searchbox input{flex:1;min-width:220px;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:#061c2e;color:var(--text);font-size:1rem}
+  .searchbox input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+  .searchbox small{color:var(--dim);display:block;margin-top:8px}
+  .searchbox small a{color:var(--accent)}
+
+  /* FAQ */
+  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;color:#fff}
+  .faq details p{color:var(--dim);margin-top:8px}
+
+  footer{padding:40px 0;text-align:center;color:var(--dim);font-size:.9rem;border-top:1px solid var(--line)}
+  footer .brand{display:block;margin-bottom:8px}
+
+  /* CHATBOT */
+  #chat-fab{position:fixed;bottom:22px;right:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--accent);color:#04121f;border:none;font-size:1.5rem;cursor:pointer;box-shadow:0 10px 30px rgba(56,200,245,.4);transition:.2s}
+  #chat-fab:hover{transform:scale(1.08)}
+  #chat-panel{position:fixed;bottom:95px;right:22px;z-index:60;width:min(360px,calc(100vw - 40px));height:480px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  #chat-panel.open{display:flex}
+  .chat-head{background:var(--panel);padding:12px 16px;font-weight:700;color:#fff;display:flex;justify-content:space-between;align-items:center}
+  .chat-head small{display:block;font-weight:400;color:var(--ok);font-size:.75rem}
+  #chat-close{background:none;border:none;color:var(--dim);font-size:1.2rem;cursor:pointer}
+  #chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:.92rem;white-space:pre-wrap}
+  .msg.bot{background:var(--panel);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.user{background:var(--accent);color:#04121f;align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
+  .msg a{color:var(--accent);text-decoration:underline}
+  .chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--panel)}
+  .chat-input input{flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#061c2e;color:var(--text)}
+  .chat-input button{padding:10px 16px;border-radius:10px;border:none;background:var(--accent);color:#04121f;font-weight:700;cursor:pointer}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(24px);transition:.6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .note{background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.35);color:var(--accent2);padding:10px 16px;border-radius:10px;margin-top:14px;font-size:.9rem}
+
+  @media(max-width:600px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">TABLEBOARD<span> STUDIOS</span></div>
+    <div class="nav-links">
+      <a href="#answer">The Answer</a>
+      <a href="#realism">Realism</a>
+      <a href="#revamp">Revamp</a>
+      <a href="#safety">Safety</a>
+      <a href="#speed">Speed</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge">OFFICIAL &mdash; PROJECT 2027 IS A GO</span>
+    <h1>Cruise Ship Simulator<br><em>Project 2027</em></h1>
+    <p class="sub">Tableboard Studios' answer to the question everyone asked: <strong>YES</strong>. A full maritime simulator, rebuilt from the hull up as the biggest revamp in the studio's history.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#answer">Is it happening?</a>
+      <a class="btn ghost" href="#chat-open" onclick="openChat()">Ask the AI Assistant</a>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#0a2f4a" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"></path></svg>
+</header>
+
+<section id="answer">
+  <div class="wrap reveal">
+    <div class="kicker">Yes or no?</div>
+    <h2>Tableboard Studios is making it. Yes.</h2>
+    <p class="lead">Cruise Ship Simulator: Project 2027 is the official next era of the studio's maritime work on Roblox. Not a patch, not a map drop: a ground-up major revamp of the whole experience, targeted for 2027.</p>
+    <div class="verdict">&#9313; Verdict: <b>YES &mdash; in development, launching 2027</b></div>
+    <p class="lead">Every claim on this page describes what Project 2027 sets out to deliver, per the studio's own plan.</p>
+  </div>
+</section>
+
+<section id="realism">
+  <div class="wrap reveal">
+    <div class="kicker">Realism</div>
+    <h2>Will it be realistic? Yes, genuinely.</h2>
+    <p class="lead">Project 2027 is built as a maritime simulator first. That means ships that behave like ships, not floating hallways.</p>
+    <div class="grid g3">
+      <div class="card"><span class="icon">&#9875;</span><h3>Real ship physics</h3><p>Buoyancy, roll and pitch in moving seas, wake, drag, and turning circles that depend on speed and rudder angle.</p></div>
+      <div class="card"><span class="icon">&#127788;</span><h3>Dynamic weather &amp; sea state</h3><p>Fog banks, night navigation, storms with swell that changes how the ship handles, hour by hour.</p></div>
+      <div class="card"><span class="icon">&#128067;</span><h3>Maritime operations</h3><p>Bridge watch, engine telegraph, mooring lines, port approach procedures, tender ops, and anchors that actually bite.</p></div>
+      <div class="card"><span class="icon">&#128225;</span><h3>Bridge systems</h3><p>Radar, ECDIS-style chart display, depth sounder, engine status and a working PA system.</p></div>
+      <div class="card"><span class="icon">&#128778;</span><h3>Real ship classes</h3><p>Ocean liners, modern cruise ships, expedition vessels, each with their own handling character.</p></div>
+      <div class="card"><span class="icon">&#127963;</span><h3>Living ports</h3><p>Tugs, pilot boats, docking crew, and harbors with traffic that reacts to you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="revamp">
+  <div class="wrap reveal">
+    <div class="kicker">Major revamp</div>
+    <h2>The biggest overhaul Tableboard has ever shipped</h2>
+    <div class="grid g2">
+      <div class="card"><h3>New engine core</h3><p>The sim loop, physics and netcode rebuilt so everything from water to interiors reads from one consistent world state.</p></div>
+      <div class="card"><h3>Rebuilt ships</h3><p>Existing fleet reworked to the new standard: detailed navigation bridges, workable engine rooms, full passenger decks.</p></div>
+      <div class="card"><h3>Crew economy</h3><p>Roles that matter: captain, officers, engineers, purser, deck crew. Every role feeds the simulation.</p></div>
+      <div class="card"><h3>New map pipeline</h3><p>Streaming worlds with open-ocean crossings and detailed port interiors, instead of one bounded map.</p></div>
+      <div class="card"><h3>Progression rework</h3><p>Certifications, ranks and licenses that gate real responsibilities, not just cosmetics.</p></div>
+      <div class="card"><h3>One identity</h3><p>Old subsystems retired and folded into one coherent simulator so nothing fights the rest.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap reveal">
+    <div class="kicker">Safety systems</div>
+    <h2>Safety is a system, not a sign</h2>
+    <p class="lead">Project 2027 treats safety the way real shipping does: equipment, procedures, and drills that all interact.</p>
+    <ul class="safety">
+      <li><b>Lifeboats &amp; davits</b> that launch under physics, with muster stations, crew assignments and capacity limits.</li>
+      <li><b>SOLAS-style drills</b>: scheduled abandon-ship and fire drills passengers and crew can actually run.</li>
+      <li><b>Collision avoidance</b>: radar alarms, AIS-style traffic readouts, lookouts and whistle signals.</li>
+      <li><b>Fire suppression</b> per zone: detection, alarms, dampers, hoses and fixed systems in the engine room.</li>
+      <li><b>Damage control</b>: hull breaches, watertight doors, flooding simulation and pump management.</li>
+      <li><b>Man overboard</b>: MOB alarms, Williamson turn guidance, rescue boat deployment.</li>
+      <li><b>Bridge resource management</b>: blackout of one officer triggers handover checks and alarm response.</li>
+      <li><b>Emergency power &amp; comms</b>: backup generators, emergency lighting and a PA that keeps working.</li>
+    </ul>
+    <div class="note">Emergencies in Project 2027 are simulations of procedures, never a depiction of real tragedies.</div>
+  </div>
+</section>
+
+<section id="speed">
+  <div class="wrap reveal">
+    <div class="kicker">Performance</div>
+    <h2>100x smarter. 100x faster.</h2>
+    <p class="lead">The revamp's engineering goal: the same ocean, dramatically more intelligence and speed.</p>
+    <div class="stats">
+      <div class="stat"><b>100x</b><span>target smarter AI decisioning</span></div>
+      <div class="stat"><b>100x</b><span>target faster world streaming</span></div>
+      <div class="stat"><b>0</b><span>loading screens mid-voyage</span></div>
+      <div class="stat"><b>24/7</b><span>simulated ship operations</span></div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Smarter AI</h3><p>Crew and passengers run goal-driven behavior: routes, duties, reactions to weather, drills and emergencies.</p></div>
+      <div class="card"><h3>Faster everything</h3><p>Streaming, LOD, instancing and a rewritten update loop so crossings stay smooth on lower-end devices.</p></div>
+      <div class="card"><h3>Self-optimizing</h3><p>Adaptive detail levels based on live performance, so the sim degrades gracefully instead of stuttering.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap reveal">
+    <div class="kicker">Roadmap</div>
+    <h2>How 2027 unfolds</h2>
+    <div class="timeline">
+      <div class="t-item"><span>PHASE 1</span><h3>Engine core rebuild</h3><p>Physics, water, streaming and netcode foundation.</p></div>
+      <div class="t-item"><span>PHASE 2</span><h3>Safety systems online</h3><p>Lifeboats, damage control, drills and emergency comms wired into the sim.</p></div>
+      <div class="t-item"><span>PHASE 3</span><h3>Fleet &amp; ports rework</h3><p>Ships rebuilt to the new standard, living ports come online.</p></div>
+      <div class="t-item"><span>PHASE 4</span><h3>AI crew &amp; passengers</h3><p>Goal-driven behavior, roles and progression.</p></div>
+      <div class="t-item"><span>PHASE 5</span><h3>Project 2027 launch</h3><p>The full maritime simulator experience, 2027.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="search">
+  <div class="wrap reveal">
+    <div class="kicker">Research</div>
+    <h2>Built-in Google search</h2>
+    <p class="lead">Need to look something up while you're here? Search the web without leaving the site.</p>
+    <div class="searchbox">
+      <form id="gsearch" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
+        <input type="text" id="gq" name="q" placeholder='Try "SOLAS lifeboat requirements" or "cruise ship bridge systems"' aria-label="Google search">
+        <button class="btn primary" type="submit">Search Google</button>
+      </form>
+      <small>Opens Google in a new tab. Popular shortcuts: <a href="https://www.google.com/search?q=Roblox+cruise+ship+simulator" target="_blank" rel="noopener">Roblox cruise sims</a> &middot; <a href="https://www.google.com/search?q=how+do+cruise+ship+lifeboats+work" target="_blank" rel="noopener">how lifeboats work</a> &middot; <a href="https://www.google.com/search?q=cruise+ship+bridge+explained" target="_blank" rel="noopener">bridge systems</a></small>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap reveal">
+    <div class="kicker">FAQ</div>
+    <h2>Straight answers</h2>
+    <div class="faq">
+      <details><summary>Is Tableboard Studios making a cruise ship simulator in 2027?</summary><p>Yes. Project 2027 is the studio's confirmed next major project.</p></details>
+      <details><summary>Will the game be realistic?</summary><p>Yes. It is built as a maritime simulator: real ship physics, dynamic weather and sea state, bridge operations and living ports.</p></details>
+      <details><summary>What does "major revamp" mean?</summary><p>A ground-up rebuild of the engine, ships, maps, progression and crew systems, replacing the old architecture entirely.</p></details>
+      <details><summary>What safety systems are included?</summary><p>Lifeboats under physics, drills, collision avoidance, fire suppression, damage control, man overboard procedures and emergency power.</p></details>
+      <details><summary>What does 100x smarter and faster mean?</summary><p>The engineering target for the new AI behavior system and the rebuilt streaming and update loop, measured against the current experience.</p></details>
+      <details><summary>Is it about cruise ships in a maritime simulator?</summary><p>Yes. Cruise ships are the core of Project 2027, inside a broader maritime simulation world.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">TABLEBOARD<span> STUDIOS</span></span>
+    <p>Cruise Ship Simulator: Project 2027 &middot; An official studio project page &middot; 2027</p>
+    <p>Fan-built showcase. Project claims reflect the studio's announced plan.</p>
+  </div>
+</footer>
+
+<button id="chat-fab" aria-label="Open AI assistant" onclick="toggleChat(true)">&#129302;</button>
+<div id="chat-panel" role="dialog" aria-label="AI assistant">
+  <div class="chat-head"><div>Project 2027 AI Assistant<small>&#9679; online &middot; can search Google for anything else</small></div><button id="chat-close" onclick="toggleChat(false)">&#10005;</button></div>
+  <div id="chat-log"></div>
+  <div class="chat-input">
+    <input id="chat-box" type="text" placeholder="Ask about realism, safety, the revamp..." onkeydown="if(event.key==='Enter')send()">
+    <button onclick="send()">Send</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* reveal on scroll */
+  var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  /* chatbot */
+  var log = document.getElementById('chat-log');
+  var KB = [
+    {k:['hello','hi','hey','yo'], r:"Hey! I'm the Project 2027 assistant. Ask me about realism, the major revamp, safety systems, speed, the roadmap, or say 'search' plus anything and I'll Google it."},
+    {k:['yes or no','making','2027','happening','real','release','when'], r:"YES. Tableboard Studios is building Cruise Ship Simulator: Project 2027, targeting a 2027 launch. Full roadmap is in the Roadmap section."},
+    {k:['realistic','realism','physics','weather','sea'], r:"Yes, it's built as a genuine maritime simulator: buoyancy, roll and pitch in live seas, dynamic weather, bridge watch, engine telegraph, radar, mooring, tugs and pilot boats."},
+    {k:['revamp','overhaul','rebuild','major'], r:"The major revamp is a ground-up rebuild: new engine core, rebuilt fleet, crew economy, streaming maps, reworked progression, and old subsystems retired into one coherent sim."},
+    {k:['safety','lifeboat','fire','emergency','solas','man overboard','collision','lifeboats'], r:"Safety systems: physics-driven lifeboats and davits, SOLAS-style drills, collision avoidance with radar and AIS-style readouts, fire suppression by zone, damage control with watertight doors and flooding sim, man overboard procedure, emergency power and comms."},
+    {k:['smart','smarter','fast','faster','speed','performance','lag','fps','100x'], r:"The engineering target is 100x smarter AI decisioning (goal-driven crew and passengers) and 100x faster world streaming, with adaptive LOD so it stays smooth on lower-end devices. No mid-voyage loading screens."},
+    {k:['search','google','look up','find'], r:"I can open Google for you. Type your query again starting with 'search ' and I'll launch it in a new tab. There's also the built-in Google search box in the Research section."},
+    {k:['cruise','maritime','ship','ships','game','about'], r:"Yes, it's about cruise ships in a maritime simulator: cruise ships are the core, inside a wider world of ports, tugs, pilots and open-ocean crossings."},
+    {k:['roadmap','phase','timeline','plan'], r:"Five phases: engine core rebuild, safety systems online, fleet and ports rework, AI crew and passengers, then the 2027 launch."},
+    {k:['who','studio','tableboard'], r:"Tableboard Studios is the developer, publishing on Roblox. Project 2027 is their biggest overhaul yet."},
+    {k:['thanks','thank you','cool','nice','awesome'], r:"Happy to help. Anything else about Project 2027? Or say 'search' plus a topic and I'll Google it for you."}
+  ];
+  window.openChat = function(){toggleChat(true)};
+  window.toggleChat = function(open){
+    var p=document.getElementById('chat-panel');
+    p.classList.toggle('open',open);
+    document.getElementById('chat-fab').style.display=open?'none':'block';
+    if(open&&!log.children.length){add('bot',KB[0].r);}
+  };
+  function add(cls,text){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+  function googleUrl(q){return 'https://www.google.com/search?q='+encodeURIComponent(q);}
+  function send(){
+    var box=document.getElementById('chat-box');
+    var q=box.value.trim(); if(!q)return;
+    box.value='';
+    add('user',q);
+    setTimeout(function(){
+      var low=q.toLowerCase();
+      if(low.indexOf('search ')===0||low.indexOf('google ')===0){
+        var query=q.replace(/^(search|google)\s+/i,'');
+        var m=add('bot','Opening Google for "'+query+'"...\n');
+        var a=document.createElement('a');a.href=googleUrl(query);a.target='_blank';a.rel='noopener';a.textContent='Open results in a new tab';
+        m.appendChild(document.createElement('br'));m.appendChild(a);log.scrollTop=log.scrollHeight;
+        window.open(googleUrl(query),'_blank','noopener');
+        return;
+      }
+      var best=null,score=0;
+      KB.forEach(function(e){
+        var s=0;e.k.forEach(function(k){if(low.indexOf(k)>-1)s+=k.length});
+        if(s>score){score=s;best=e;}
+      });
+      add('bot',best?best.r:"I'm the Project 2027 bot, so I know the game: yes it's happening in 2027, it's a realistic maritime sim, it's a major revamp with full safety systems, and it targets 100x smarter and faster. For anything outside that, type 'search ' plus your question and I'll Google it.");
+    },350);
+  }
+  window.send=send;
+})();
+</script>
+</body>
+</html>
