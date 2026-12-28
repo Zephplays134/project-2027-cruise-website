@@ -1,0 +1,16 @@
+{
+  "name": "project-2027-cruise-website",
+  "version": "3.0.0",
+  "description": "Official Tableboard Studios project website for Cruise Ship Simulator: Project 2027",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "echo 'Static site ready'",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
