@@ -1799,6 +1799,159 @@
     pointer-events: auto;
   }
 
+  /* Enhanced Controls: Rudder Slider, Stabilizer Toggle & Whistle Buttons */
+  .range-input {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--surface-3);
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--canvas);
+    cursor: pointer;
+  }
+
+  .range-input::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--canvas);
+    cursor: pointer;
+  }
+
+  .inline-control-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .toggle-btn {
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-soft);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+  }
+
+  .toggle-btn.active {
+    background: var(--accent-tint);
+    border-color: var(--accent);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .whistle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  /* Game Mechanics Encyclopedia */
+  .encyclopedia-panel {
+    margin-top: 32px;
+  }
+
+  .mechanics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 32px;
+    margin-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mechanic-row {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mechanic-row h4 {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .mechanic-row p {
+    font-size: 0.89rem;
+    color: var(--text-soft);
+    line-height: 1.55;
+  }
+
+  /* Interactive Vessel Cross-Section (MVZ Deck Explorer) */
+  .vessel-map-panel {
+    margin-top: 32px;
+  }
+
+  .vessel-svg-wrap {
+    margin-top: 18px;
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px 16px 14px;
+    overflow-x: auto;
+  }
+
+  .vessel-svg-wrap svg {
+    width: 100%;
+    min-width: 640px;
+    height: auto;
+    display: block;
+  }
+
+  .mvz-zone {
+    cursor: pointer;
+    transition: fill 160ms var(--ease), opacity 160ms var(--ease);
+  }
+
+  .mvz-zone:hover rect.zone-hit {
+    fill: rgba(56, 189, 248, 0.14);
+  }
+
+  .mvz-zone.active rect.zone-hit {
+    fill: rgba(56, 189, 248, 0.22);
+    stroke: #38bdf8;
+    stroke-width: 1.5;
+  }
+
+  .zone-inspector {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .drill-progress {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  @media (max-width: 820px) {
+    .mechanics-grid { grid-template-columns: 1fr; }
+    .zone-inspector { grid-template-columns: 1fr; }
+    .whistle-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -1869,8 +2022,8 @@
         <a class="btn btn-text" href="#overview">Read the revamp plan</a>
       </div>
 
-      <div class="countdown-strip" aria-label="Countdown to Project 2027">
-        <div class="countdown-label" id="cd-caption">Time until 2027 target year</div>
+      <div class="countdown-strip" aria-label="Countdown to Project 2027 release date">
+        <div class="countdown-label" id="cd-caption">Release date: TBA / TBA / 2027 (countdown to 2027 window)</div>
         <div class="countdown-unit"><strong id="cd-d" class="tabular">00</strong><span>Days</span></div>
         <div class="countdown-unit"><strong id="cd-h" class="tabular">00</strong><span>Hours</span></div>
         <div class="countdown-unit"><strong id="cd-m" class="tabular">00</strong><span>Minutes</span></div>
@@ -1883,8 +2036,8 @@
   <div class="spec-strip">
     <div class="container spec-grid">
       <div class="spec-item">
-        <div class="spec-value">Confirmed: Yes</div>
-        <div class="spec-label">Full overhaul targeting 2027</div>
+        <div class="spec-value tabular">TBA / TBA / 2027</div>
+        <div class="spec-label">No exact day or month announced yet</div>
       </div>
       <div class="spec-item">
         <div class="spec-value tabular">100&times; targets</div>
@@ -2084,6 +2237,31 @@
             </div>
           </div>
 
+          <div class="control-block">
+            <div class="control-label">
+              Rudder angle &amp; stabilizers
+              <span id="rudder-readout">0&deg; Midships</span>
+            </div>
+            <input class="range-input" type="range" id="rudder-slider" min="-35" max="35" step="5" value="0" aria-label="Rudder angle from port 35 to starboard 35 degrees">
+            <div class="inline-control-row" style="margin-top:12px;">
+              <span style="font-size:0.82rem;color:var(--muted);">Fin stabilizers halve roll angle in swell</span>
+              <button class="toggle-btn" type="button" id="stabilizer-toggle" aria-pressed="false">Stabilizers: Off</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-label">
+              COLREG whistle signals
+              <span id="whistle-readout">Standby</span>
+            </div>
+            <div class="whistle-grid" role="group" aria-label="Ship whistle sound signals">
+              <button class="seg-btn" type="button" data-whistle="1">1 Short · Stbd</button>
+              <button class="seg-btn" type="button" data-whistle="2">2 Short · Port</button>
+              <button class="seg-btn" type="button" data-whistle="3">3 Short · Astern</button>
+              <button class="seg-btn" type="button" data-whistle="fog">1 Long · Fog</button>
+            </div>
+          </div>
+
           <div class="telemetry-grid">
             <div class="readout-cell">
               <span>Speed</span>
@@ -2179,26 +2357,19 @@
       <!-- Fleet Classes & Crew Roles Interactive Split -->
       <div class="split-2" style="margin-top:32px;">
         <div class="panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
             <h3 style="font-size:1.15rem;">Fleet classes</h3>
-            <div class="tabs" role="tablist" aria-label="Vessel class">
-              <button class="tab-btn active" type="button" data-fleet="cruise">Cruise Ship</button>
-              <button class="tab-btn" type="button" data-fleet="liner">Ocean Liner</button>
-              <button class="tab-btn" type="button" data-fleet="expedition">Expedition</button>
-            </div>
+            <button class="toggle-btn" type="button" id="unit-toggle" aria-pressed="false">Units: Metric</button>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Vessel class" style="margin-bottom:16px;">
+            <button class="tab-btn active" type="button" data-fleet="cruise">Cruise</button>
+            <button class="tab-btn" type="button" data-fleet="mega">Mega Resort</button>
+            <button class="tab-btn" type="button" data-fleet="liner">Ocean Liner</button>
+            <button class="tab-btn" type="button" data-fleet="expedition">Expedition</button>
           </div>
           <h4 id="fleet-name" style="font-size:1.25rem;margin-bottom:6px;">Modern Cruise Ship</h4>
           <p id="fleet-desc" style="font-size:0.93rem;color:var(--text-soft);">High-capacity resort vessel with azimuth pod propulsion, twin bow thrusters, high windage area, and full Safe Return to Port dual-machinery redundancy.</p>
-          <div class="spec-list" id="fleet-specs">
-            <div class="spec-row"><span>Length overall</span><strong>318 m</strong></div>
-            <div class="spec-row"><span>Gross tonnage</span><strong>128,000 GT</strong></div>
-            <div class="spec-row"><span>Service speed</span><strong>21.5 kn</strong></div>
-            <div class="spec-row"><span>Propulsion</span><strong>2&times; Azipods</strong></div>
-            <div class="spec-row"><span>Passengers</span><strong>3,400</strong></div>
-            <div class="spec-row"><span>Crew complement</span><strong>1,240</strong></div>
-            <div class="spec-row"><span>Lifeboat rating</span><strong>SOLAS full side</strong></div>
-            <div class="spec-row"><span>Turning radius</span><strong>620 m @ 18 kn</strong></div>
-          </div>
+          <div class="spec-list" id="fleet-specs"></div>
         </div>
 
         <div class="panel">
@@ -2221,6 +2392,99 @@
           </ul>
         </div>
       </div>
+
+      <!-- Interactive Game Mechanics Encyclopedia -->
+      <div class="panel encyclopedia-panel">
+        <div class="inline-control-row">
+          <div>
+            <h3 style="font-size:1.18rem;">In-depth gameplay &amp; simulation systems</h3>
+            <p style="font-size:0.9rem;color:var(--muted);margin-top:4px;">Explore how every operational discipline inside Project 2027 works together on a voyage.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Game mechanics category">
+            <button class="tab-btn active" type="button" data-mech="propulsion">Hull &amp; Propulsion</button>
+            <button class="tab-btn" type="button" data-mech="navigation">Navigation &amp; COLREG</button>
+            <button class="tab-btn" type="button" data-mech="hotel">Passenger &amp; Decks</button>
+            <button class="tab-btn" type="button" data-mech="portops">Port Turnaround</button>
+          </div>
+        </div>
+        <div class="mechanics-grid" id="mechanics-grid"></div>
+      </div>
+
+      <!-- Interactive Main Vertical Zone & Deck Plan Cross-Section -->
+      <div class="panel vessel-map-panel">
+        <div class="inline-control-row">
+          <div>
+            <h3 style="font-size:1.18rem;">Interactive ship cross-section &amp; safety zones</h3>
+            <p style="font-size:0.9rem;color:var(--muted);margin-top:4px;">Select a Main Vertical Zone (MVZ) to inspect watertight bulkheads, fire suppression, muster stations, and evacuation routes.</p>
+          </div>
+          <div class="tabs" role="group" aria-label="Main Vertical Zone">
+            <button class="tab-btn active" type="button" data-zone="fore">MVZ 1 · Fore</button>
+            <button class="tab-btn" type="button" data-zone="midfwd">MVZ 2 · Mid-Fwd</button>
+            <button class="tab-btn" type="button" data-zone="midaft">MVZ 3 · Mid-Aft</button>
+            <button class="tab-btn" type="button" data-zone="aft">MVZ 4 · Aft</button>
+          </div>
+        </div>
+
+        <div class="vessel-svg-wrap" role="img" aria-label="Architectural side profile of cruise ship divided into four Main Vertical Zones">
+          <svg viewBox="0 0 920 205" xmlns="http://www.w3.org/2000/svg">
+            <!-- Waterline -->
+            <line x1="20" y1="162" x2="900" y2="162" stroke="rgba(56,189,248,0.45)" stroke-width="1" stroke-dasharray="6 4"/>
+            <text x="26" y="180" fill="#849bb0" font-family="IBM Plex Mono, monospace" font-size="11">WATERLINE &middot; DRAFT 8.6 m</text>
+
+            <!-- Base hull & superstructure outline -->
+            <path d="M55 162 L92 128 L168 128 L195 94 L300 94 L305 64 L745 64 L765 96 L830 96 L865 118 L890 162 L855 174 L115 174 Z" fill="#0d1620" stroke="rgba(148,179,204,0.4)" stroke-width="1.5"/>
+            <!-- Funnel -->
+            <path d="M625 64 L645 28 L696 28 L705 64 Z" fill="#121e2b" stroke="rgba(148,179,204,0.4)" stroke-width="1.5"/>
+            <!-- Bridge glass -->
+            <path d="M235 94 L250 74 L304 74 L304 94 Z" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1"/>
+            <!-- Deck lines -->
+            <line x1="170" y1="112" x2="835" y2="112" stroke="rgba(148,179,204,0.18)" stroke-width="1"/>
+            <line x1="120" y1="138" x2="870" y2="138" stroke="rgba(148,179,204,0.18)" stroke-width="1"/>
+
+            <!-- Zone 4: Aft -->
+            <g class="mvz-zone" data-zone-svg="aft">
+              <rect class="zone-hit" x="640" y="64" width="235" height="110" fill="transparent" stroke="transparent"/>
+              <text x="748" y="106" text-anchor="middle" fill="#eef4f8" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">MVZ 4</text>
+              <text x="748" y="124" text-anchor="middle" fill="#849bb0" font-family="DM Sans, sans-serif" font-size="11">Aft / Propulsion</text>
+            </g>
+
+            <!-- Zone 3: Mid-Aft -->
+            <g class="mvz-zone" data-zone-svg="midaft">
+              <rect class="zone-hit" x="455" y="64" width="185" height="110" fill="transparent" stroke="transparent"/>
+              <text x="548" y="106" text-anchor="middle" fill="#eef4f8" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">MVZ 3</text>
+              <text x="548" y="124" text-anchor="middle" fill="#849bb0" font-family="DM Sans, sans-serif" font-size="11">Mid-Aft / Engine B</text>
+            </g>
+
+            <!-- Zone 2: Mid-Fwd -->
+            <g class="mvz-zone" data-zone-svg="midfwd">
+              <rect class="zone-hit" x="275" y="64" width="180" height="110" fill="transparent" stroke="transparent"/>
+              <text x="365" y="106" text-anchor="middle" fill="#eef4f8" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">MVZ 2</text>
+              <text x="365" y="124" text-anchor="middle" fill="#849bb0" font-family="DM Sans, sans-serif" font-size="11">Mid-Fwd / Safety Ctr</text>
+            </g>
+
+            <!-- Zone 1: Fore -->
+            <g class="mvz-zone active" data-zone-svg="fore">
+              <rect class="zone-hit" x="65" y="64" width="210" height="110" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="172" y="106" text-anchor="middle" fill="#eef4f8" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">MVZ 1</text>
+              <text x="172" y="124" text-anchor="middle" fill="#849bb0" font-family="DM Sans, sans-serif" font-size="11">Fore / Bridge &amp; Bow</text>
+            </g>
+
+            <!-- Watertight bulkhead vertical dividers (A-60 fire zones) -->
+            <line x1="275" y1="62" x2="275" y2="174" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="455" y1="62" x2="455" y2="174" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="640" y1="62" x2="640" y2="174" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="890" y="180" text-anchor="end" fill="#f59e0b" font-family="IBM Plex Mono, monospace" font-size="10">DASHED: A-60 FIRE &amp; WATERTIGHT BULKHEADS</text>
+          </svg>
+        </div>
+
+        <div class="zone-inspector">
+          <div>
+            <h4 id="zone-title" style="font-size:1.15rem;margin-bottom:6px;">MVZ 1 · Fore Section (Bridge, Bow &amp; Helideck)</h4>
+            <p id="zone-desc" style="font-size:0.93rem;color:var(--text-soft);line-height:1.6;">Houses the primary navigation bridge, forward anchor windlass deck, bow thrusters, collision bulkhead, crew mess, and forward theater muster station.</p>
+          </div>
+          <div class="spec-list" id="zone-specs" style="margin-top:0;grid-template-columns:1fr;"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2234,9 +2498,10 @@
           <p class="section-lead">Modeled on real-world SOLAS practice: redundant machinery, emergency power, watertight subdivision, and crew drills that directly change voyage outcomes.</p>
         </div>
         <div class="tabs" role="tablist" aria-label="Filter safety systems">
-          <button class="tab-btn active" type="button" data-safety-filter="all">All (10)</button>
+          <button class="tab-btn active" type="button" data-safety-filter="all">All (16)</button>
           <button class="tab-btn" type="button" data-safety-filter="evacuation">Evacuation</button>
           <button class="tab-btn" type="button" data-safety-filter="damage">Damage Control</button>
+          <button class="tab-btn" type="button" data-safety-filter="fire">Fire &amp; Hazmat</button>
           <button class="tab-btn" type="button" data-safety-filter="navigation">Nav &amp; Comms</button>
           <button class="tab-btn" type="button" data-safety-filter="security">Security</button>
         </div>
@@ -2257,10 +2522,16 @@
         <div class="panel muster-panel">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
-              <h3 style="font-size:1.1rem;">General emergency signal demo</h3>
+              <h3 style="font-size:1.1rem;">Emergency procedure &amp; signal console</h3>
               <span class="mono" style="font-size:0.78rem;color:var(--muted);" id="signal-status">Idle</span>
             </div>
-            <p style="font-size:0.9rem;color:var(--text-soft);margin-top:6px;">Seven short blasts followed by one prolonged blast signals passengers and crew to proceed to assigned muster stations.</p>
+            <div class="tabs" role="tablist" aria-label="Emergency drill selector" style="margin-top:10px;">
+              <button class="tab-btn active" type="button" data-drill="muster">General Muster</button>
+              <button class="tab-btn" type="button" data-drill="fire">Engine Fire</button>
+              <button class="tab-btn" type="button" data-drill="flood">Hull Breach</button>
+              <button class="tab-btn" type="button" data-drill="abandon">Abandon Prep</button>
+            </div>
+            <p id="drill-desc" style="font-size:0.88rem;color:var(--text-soft);margin-top:10px;">Seven short blasts followed by one prolonged blast signals passengers and crew to proceed to assigned muster stations.</p>
             <div class="blast-sequence" aria-label="Visual pattern for seven short blasts and one long blast">
               <div class="blast-bar" data-blast="0"></div>
               <div class="blast-bar" data-blast="1"></div>
@@ -2273,17 +2544,14 @@
             </div>
           </div>
 
-          <ul class="muster-checklist" aria-label="Muster drill checklist">
-            <li><label class="muster-check"><input type="checkbox"><span>Put on warm clothing and collect assigned lifejacket</span></label></li>
-            <li><label class="muster-check"><input type="checkbox"><span>Take stairways only (elevators locked out automatically)</span></label></li>
-            <li><label class="muster-check"><input type="checkbox"><span>Check in at assigned muster station for crew headcount</span></label></li>
-            <li><label class="muster-check"><input type="checkbox"><span>Stand by for officer PA instructions or davit boarding</span></label></li>
-          </ul>
+          <ul class="muster-checklist" id="drill-checklist" aria-label="Interactive emergency drill checklist"></ul>
 
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" type="button" id="play-signal-btn">Play signal demo</button>
-            <button class="btn btn-secondary btn-sm" type="button" id="stop-signal-btn">Stop</button>
-            <span style="font-size:0.78rem;color:var(--muted);">Synthesized locally via Web Audio</span>
+          <div class="inline-control-row">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" type="button" id="play-signal-btn">Play signal demo</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="stop-signal-btn">Stop</button>
+            </div>
+            <span class="drill-progress" id="drill-progress">0 / 4 steps complete</span>
           </div>
         </div>
       </div>
@@ -2309,6 +2577,36 @@
           <h3>Stability &amp; watertight subdivision</h3>
           <p>Compartment flooding honors real watertight bulkheads, cross-flooding valves, dynamic list angle, free-surface effects, and bilge pump discharge capacity.</p>
         </article>
+        <article class="safety-item" data-cat="fire">
+          <div class="safety-item-meta">New in 2027 &middot; Fire &amp; Hazmat</div>
+          <h3>Main Vertical Fire Zones (MVZ)</h3>
+          <p>A-60 rated steel bulkheads divide the ship into isolated fire compartments preventing heat, flame, and smoke spread along corridors or stairwells.</p>
+        </article>
+        <article class="safety-item" data-cat="fire">
+          <div class="safety-item-meta">New in 2027 &middot; Fire &amp; Hazmat</div>
+          <h3>CO&sub2; &amp; water-mist fixed suppression</h3>
+          <p>Automated pre-discharge alarms, personnel evacuation countdowns, ventilation cutoff, and high-pressure mist/CO&sub2; systems inside engine rooms and galleys.</p>
+        </article>
+        <article class="safety-item" data-cat="damage">
+          <div class="safety-item-meta">New in 2027 &middot; Damage Control</div>
+          <h3>GM stability &amp; cross-flooding control</h3>
+          <p>Live metacentric height (GM) readout monitors vessel stiffness, alerting officers when asymmetric flooding or free-surface water threatens stability margins.</p>
+        </article>
+        <article class="safety-item" data-cat="evacuation">
+          <div class="safety-item-meta">New in 2027 &middot; Evacuation</div>
+          <h3>Dynamic low-location escape lighting</h3>
+          <p>Powered corridor floor arrows reroute passengers dynamically away from smoke-logged staircases toward clear muster stations and embarkation decks.</p>
+        </article>
+        <article class="safety-item" data-cat="evacuation">
+          <div class="safety-item-meta">New in 2027 &middot; Evacuation</div>
+          <h3>Fast rescue boats &amp; launch cranes</h3>
+          <p>Rigid-hull inflatable rescue boats ready for launch in under three minutes with searchlights, medical kits, thermal blankets, and towing lines.</p>
+        </article>
+        <article class="safety-item" data-cat="evacuation">
+          <div class="safety-item-meta">New in 2027 &middot; Evacuation</div>
+          <h3>Medical bay &amp; helicopter winch deck</h3>
+          <p>Dedicated hospital isolation wing, defibrillator lockers across public decks, and an illuminated forward helideck area for emergency medevac operations.</p>
+        </article>
         <article class="safety-item" data-cat="security">
           <div class="safety-item-meta">New in 2027 &middot; Security</div>
           <h3>ISPS security layer</h3>
@@ -2319,10 +2617,10 @@
           <h3>Watch alarms &amp; GMDSS</h3>
           <p>BNWAS bridge watch alarms escalate if an officer stays unresponsive, paired with VHF DSC distress traffic, EPIRB beacons, and SART radar transponders.</p>
         </article>
-        <article class="safety-item" data-cat="damage">
-          <div class="safety-item-meta">Core system &middot; Damage Control</div>
-          <h3>Zoned fire suppression</h3>
-          <p>Smoke and heat detectors tied to fire doors, ventilation dampers, pressurized fire mains, hose teams, and fixed suppression systems inside machinery spaces.</p>
+        <article class="safety-item" data-cat="fire">
+          <div class="safety-item-meta">Core system &middot; Fire &amp; Hazmat</div>
+          <h3>Zoned fire suppression &amp; hose teams</h3>
+          <p>Addressable smoke/heat detectors tied to fire doors, dampers, pressurized fire mains, breathing apparatus lockers, and rapid crew hose teams.</p>
         </article>
         <article class="safety-item" data-cat="navigation">
           <div class="safety-item-meta">Core system &middot; Navigation &amp; Comms</div>
@@ -2337,7 +2635,7 @@
         <article class="safety-item" data-cat="navigation">
           <div class="safety-item-meta">Core system &middot; Navigation &amp; Comms</div>
           <h3>Emergency power &amp; lighting</h3>
-          <p>Automatic backup diesel generators, low-location corridor escape lighting, UPS-backed bridge instruments, and a fail-safe PA circuit.</p>
+          <p>Automatic backup diesel generators, emergency corridor lighting, UPS-backed bridge instruments, and a fail-safe PA circuit.</p>
         </article>
       </div>
 
@@ -2590,7 +2888,7 @@
           <button class="roadmap-trigger" type="button" aria-expanded="false">
             <span class="rm-index">05</span>
             <span class="rm-title">Project 2027 launch</span>
-            <span class="rm-status">Target 2027</span>
+            <span class="rm-status">TBA &middot; 2027</span>
             <span class="rm-bar-wrap">
               <span class="bar-track" style="flex:1;"><span class="bar-fill" data-scale="0.02" style="display:block;"></span></span>
               <span class="rm-pct">0%</span>
@@ -2648,8 +2946,8 @@
 
       <div class="faq-list" id="faq-list">
         <details class="faq-item" open>
-          <summary>Is Tableboard Studios making Cruise Ship Simulator: Project 2027?</summary>
-          <div class="faq-answer">Yes. Project 2027 is the confirmed next major release from Tableboard Studios on Roblox—a full rebuild targeting a 2027 launch window.</div>
+          <summary>Is Tableboard Studios making Cruise Ship Simulator: Project 2027, and when is the release date?</summary>
+          <div class="faq-answer">Yes. Project 2027 is the confirmed next major release from Tableboard Studios on Roblox. No exact release day or month has been announced yet (Day: TBA / Month: TBA / Year: 2027).</div>
         </details>
         <details class="faq-item">
           <summary>Will it genuinely feel like a maritime simulator?</summary>
@@ -2734,7 +3032,7 @@
   <div class="drawer-head">
     <div>
       <div class="drawer-title" id="drawer-title">Project 2027 Assistant</div>
-      <div class="drawer-sub">Instant local answers &middot; Google search fallback</div>
+      <div class="drawer-sub">Pre-indexed local engine &middot; Live ship telemetry &middot; Multi-topic</div>
     </div>
     <div class="drawer-head-actions">
       <button class="icon-btn" type="button" id="clear-chat-btn" aria-label="Clear conversation">Clear</button>
@@ -2747,7 +3045,7 @@
   <div class="prompt-suggestions" id="prompt-suggestions"></div>
 
   <form class="drawer-input-row" id="chat-form">
-    <input class="input" id="chat-input" type="text" placeholder="Ask about radar, SRtP, SAT, fleet, speed..." aria-label="Message Project 2027 Assistant" autocomplete="off">
+    <input class="input" id="chat-input" type="text" placeholder="Ask anything (e.g. release date, current speed, SAT)..." aria-label="Message Project 2027 Assistant" autocomplete="off">
     <button class="btn btn-primary btn-sm" type="submit">Send</button>
   </form>
 </aside>
@@ -2823,7 +3121,7 @@
     const now = Date.now();
     let diff = targetMs - now;
     if (diff < 0) {
-      cdCaption.textContent = '2027 target year is underway';
+      cdCaption.textContent = '2027 release window underway (exact day/month TBA)';
       diff = Math.abs(diff);
     }
     cdD.textContent = pad2(Math.floor(diff / 86400000));
@@ -2875,12 +3173,13 @@
     fog: { label: 'Dense fog', roll: 1.1, vis: '0.4 NM', adv: 'Restricted visibility: Sound fog signals every 2 minutes and assign dedicated lookout.' }
   };
 
-  let bridgeState = { range: 6, contact: 0, telegraph: 'half', weather: 'moderate' };
+  let bridgeState = { range: 6, contact: 0, telegraph: 'half', weather: 'moderate', rudder: 0, stabilizers: false };
 
   const renderBridge = () => {
     const c = CONTACTS[bridgeState.contact];
     const scaledRange = (c.baseRange * (bridgeState.range / 6)).toFixed(1);
-    byId('radar-range-label').textContent = `Range ${bridgeState.range}.0 NM · Heading 042°`;
+    const hdg = ((42 + Math.round(bridgeState.rudder * 0.4)) + 360) % 360;
+    byId('radar-range-label').textContent = `Range ${bridgeState.range}.0 NM · Heading ${String(hdg).padStart(3, '0')}°`;
     byId('ais-name').textContent = c.name;
     byId('ais-brg').textContent = `${c.brg} / ${scaledRange} NM`;
     byId('ais-spd').textContent = `${c.spd} / ${c.crs}`;
@@ -2890,13 +3189,22 @@
 
     const tg = TELEGRAPH[bridgeState.telegraph];
     const wx = WEATHER[bridgeState.weather];
+    const effRoll = bridgeState.stabilizers ? wx.roll * 0.48 : wx.roll;
     byId('telegraph-readout').textContent = `${tg.label} · ${tg.kn.toFixed(1)} kn`;
     byId('weather-readout').textContent = wx.label;
     byId('tel-speed').textContent = `${tg.kn.toFixed(1)} kn`;
     byId('tel-rpm').textContent = `${tg.rpm} RPM`;
-    byId('tel-roll').textContent = `±${wx.roll.toFixed(1)}°`;
+    byId('tel-roll').textContent = `±${effRoll.toFixed(1)}°`;
     byId('tel-vis').textContent = wx.vis;
-    byId('bridge-advisory').textContent = `SAT watch note: ${bridgeState.weather === 'gale' || bridgeState.weather === 'fog' ? wx.adv : tg.note}`;
+
+    const r = bridgeState.rudder;
+    byId('rudder-readout').textContent = r === 0 ? '0° Midships' : r < 0 ? `Port ${Math.abs(r)}°` : `Starboard ${r}°`;
+    const stabBtn = byId('stabilizer-toggle');
+    stabBtn.classList.toggle('active', bridgeState.stabilizers);
+    stabBtn.setAttribute('aria-pressed', String(bridgeState.stabilizers));
+    stabBtn.textContent = bridgeState.stabilizers ? 'Stabilizers: Active' : 'Stabilizers: Off';
+
+    byId('bridge-advisory').textContent = `SAT watch note: ${bridgeState.weather === 'gale' || bridgeState.weather === 'fog' ? wx.adv : tg.note}${bridgeState.stabilizers ? ' Fin stabilizers dampening roll by ~52%.' : ''}`;
   };
 
   qsa('[data-range]').forEach((btn) => {
@@ -2910,7 +3218,6 @@
   qsa('[data-contact]').forEach((btn) => {
     btn.addEventListener('click', () => {
       bridgeState.contact = Number(btn.dataset.contact);
-      qsa('[data-contact]').forEach((b) => b.classList.toggle('active', b === btn));
       qsa('[data-contact]').forEach((b) => b.classList.toggle('selected', b === btn));
       renderBridge();
     });
@@ -2931,41 +3238,82 @@
       renderBridge();
     });
   });
+
+  byId('rudder-slider').addEventListener('input', (e) => {
+    bridgeState.rudder = Number(e.target.value);
+    renderBridge();
+  });
+
+  byId('stabilizer-toggle').addEventListener('click', () => {
+    bridgeState.stabilizers = !bridgeState.stabilizers;
+    renderBridge();
+  });
+
   renderBridge();
 
-  /* 7. Fleet Classes & Crew Roles */
+  /* 7. Fleet Classes (with Metric/Imperial converter), Crew Roles, Mechanics Encyclopedia & MVZ Deck Cross-Section */
   const FLEET = {
     cruise: {
       name: 'Modern Cruise Ship',
       desc: 'High-capacity resort vessel with azimuth pod propulsion, twin bow thrusters, high windage area, and full Safe Return to Port dual-machinery redundancy.',
-      specs: [
-        ['Length overall', '318 m'], ['Gross tonnage', '128,000 GT'],
-        ['Service speed', '21.5 kn'], ['Propulsion', '2× Azipods'],
-        ['Passengers', '3,400'], ['Crew complement', '1,240'],
-        ['Lifeboat rating', 'SOLAS full side'], ['Turning radius', '620 m @ 18 kn']
-      ]
+      lenM: 318, draftM: 8.6, gt: 128000, kn: 21.5, prop: '2× Azipods', pax: 3400, crew: 1240, turnM: 620, lifeboat: 'SOLAS full side'
+    },
+    mega: {
+      name: 'Mega Resort Class',
+      desc: 'Flagship multi-neighborhood hull built for massive passenger flow, triple azipod thrust vectoring, dual safety centers, and full SRtP propulsion separation.',
+      lenM: 362, draftM: 9.3, gt: 228000, kn: 22.0, prop: '3× Azipods + 4× Bow', pax: 5600, crew: 2100, turnM: 740, lifeboat: 'SOLAS full side + MES'
     },
     liner: {
       name: 'Ocean Liner',
       desc: 'Reinforced deep-draft hull built for high-speed North Atlantic crossings, delivering steadier pitch response in heavy swells and longer stopping distances.',
-      specs: [
-        ['Length overall', '345 m'], ['Gross tonnage', '149,200 GT'],
-        ['Service speed', '26.0 kn'], ['Propulsion', '4× Pods / Diesel-Elec'],
-        ['Passengers', '2,690'], ['Crew complement', '1,250'],
-        ['Lifeboat rating', 'SOLAS full side'], ['Turning radius', '790 m @ 22 kn']
-      ]
+      lenM: 345, draftM: 10.3, gt: 149200, kn: 26.0, prop: '4× Pods / Diesel-Elec', pax: 2690, crew: 1250, turnM: 790, lifeboat: 'SOLAS full side'
     },
     expedition: {
       name: 'Expedition Vessel',
       desc: 'Compact polar-capable ship engineered for rapid tender deployment, tight fjord approaches, dynamic positioning, and ice-class hull protection.',
-      specs: [
-        ['Length overall', '138 m'], ['Gross tonnage', '15,400 GT'],
-        ['Service speed', '15.0 kn'], ['Propulsion', 'Twin controllable pitch'],
-        ['Passengers', '260'], ['Crew complement', '185'],
-        ['Lifeboat rating', 'Free-fall + zodiacs'], ['Turning radius', '290 m @ 12 kn']
-      ]
+      lenM: 138, draftM: 5.4, gt: 15400, kn: 15.0, prop: 'Twin controllable pitch', pax: 260, crew: 185, turnM: 290, lifeboat: 'Free-fall + zodiacs'
     }
   };
+
+  let activeFleet = 'cruise';
+  let useImperial = false;
+
+  const renderFleet = () => {
+    const f = FLEET[activeFleet];
+    const fmtLen = (m) => (useImperial ? `${Math.round(m * 3.28084).toLocaleString()} ft` : `${m} m`);
+    const fmtSpd = (kn) => (useImperial ? `${(kn * 1.15078).toFixed(1)} mph` : `${kn.toFixed(1)} kn`);
+    byId('fleet-name').textContent = f.name;
+    byId('fleet-desc').textContent = f.desc;
+    const rows = [
+      ['Length overall', fmtLen(f.lenM)],
+      ['Draft / keel depth', fmtLen(f.draftM)],
+      ['Gross tonnage', `${f.gt.toLocaleString()} GT`],
+      ['Service speed', fmtSpd(f.kn)],
+      ['Propulsion', f.prop],
+      ['Passengers / Crew', `${f.pax.toLocaleString()} / ${f.crew.toLocaleString()}`],
+      ['Lifeboat rating', f.lifeboat],
+      ['Turning radius', `${fmtLen(f.turnM)} @ cruise`]
+    ];
+    byId('fleet-specs').innerHTML = rows.map(([k, v]) => `<div class="spec-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
+    const unitBtn = byId('unit-toggle');
+    unitBtn.classList.toggle('active', useImperial);
+    unitBtn.setAttribute('aria-pressed', String(useImperial));
+    unitBtn.textContent = useImperial ? 'Units: Imperial' : 'Units: Metric';
+  };
+
+  qsa('[data-fleet]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFleet = btn.dataset.fleet;
+      qsa('[data-fleet]').forEach((b) => b.classList.toggle('active', b === btn));
+      renderFleet();
+    });
+  });
+
+  byId('unit-toggle').addEventListener('click', () => {
+    useImperial = !useImperial;
+    renderFleet();
+  });
+  renderFleet();
 
   const ROLES = {
     captain: {
@@ -3010,16 +3358,6 @@
     }
   };
 
-  qsa('[data-fleet]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const f = FLEET[btn.dataset.fleet];
-      qsa('[data-fleet]').forEach((b) => b.classList.toggle('active', b === btn));
-      byId('fleet-name').textContent = f.name;
-      byId('fleet-desc').textContent = f.desc;
-      byId('fleet-specs').innerHTML = f.specs.map(([k, v]) => `<div class="spec-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
-    });
-  });
-
   qsa('[data-role]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const r = ROLES[btn.dataset.role];
@@ -3029,6 +3367,95 @@
       byId('role-duties').innerHTML = r.duties.map((d) => `<li>${d}</li>`).join('');
     });
   });
+
+  // Game Mechanics Encyclopedia
+  const MECHANICS = {
+    propulsion: [
+      ['Azimuth pod vectoring', 'Rotate propulsion pods 360 degrees for crabbing sideways into tight berths or rapid stopping thrust without tug delay.'],
+      ['Bow & stern thrusters', 'Transverse tunnel thrusters counter crosswind pushing tall superstructures during low-speed docking maneuvers.'],
+      ['Shallow-water squat', 'As keel clearance drops in coastal channels, hydrodynamic sinkage increases draft and trims vessel pitch down by the bow.'],
+      ['Fin stabilizers & roll', 'Retractable active hydrofoil fins deploy automatically or manually to damp swell-induced roll up to roughly fifty percent.'],
+      ['Ballast & fuel burn', 'Dynamic tank weight affects trim, list, and fuel economy across long ocean legs depending on selected telegraph speed.'],
+      ['Anchor windlass & scope', 'Drop anchors with calculated chain scope to hold position against tide, current, and shifting offshore wind gusts.']
+    ],
+    navigation: [
+      ['COLREG whistle signals', 'Sound 1 short (starboard turn), 2 short (port turn), 3 short (operating astern), 5 short (doubt), or 1 prolonged (fog).'],
+      ['Traffic Separation Schemes', 'Stay inside outbound and inbound shipping lanes across busy straits while avoiding crossing conflicts with cargo ships.'],
+      ['Night running lights', 'Manage masthead, port red, starboard green, stern white, and not-under-command lights for visual identification at night.'],
+      ['ECDIS waypoint routing', 'Plan Great Circle and coastal legs with cross-track error alerts, shoal depth contours, and MOB return overlays.'],
+      ['BNWAS watch timers', 'Acknowledge periodic bridge watch prompts so officers stay active; missed checks escalate to the Master’s cabin.'],
+      ['Pilotage boarding', 'Slow to leeward boarding speed so local harbor pilots transfer safely up the pilot ladder before entering breakwaters.']
+    ],
+    hotel: [
+      ['Embarkation & gangways', 'Open passenger gangways on port or starboard decks while ISPS crew screen luggage and verify boarding manifests.'],
+      ['Deck weather closures', 'Gale gusts or lightning automatically flag open Lido pools, jogging tracks, and sun decks for crew closure.'],
+      ['Dining & shift schedules', 'Autonomous passengers circulate between staterooms, theaters, dining halls, and promenade decks on realistic cycles.'],
+      ['Tender shuttle loops', 'At anchor-only ports, lower dual-purpose tender boats to ferry passengers ashore between vessel and dock pier.'],
+      ['HVAC & power demand', 'Hotel lighting, galleys, and climate loads share generator buses with propulsion—forcing smart engineering load balance.'],
+      ['Guest satisfaction loop', 'Smooth arrivals, clear PA announcements, punctual departures, and clean safety drills raise voyage ratings.']
+    ],
+    portops: [
+      ['Shore power hookup', 'Connect high-voltage pier cables once moored to shut down main diesel generators and cut harbor emissions.'],
+      ['Bunkering & fresh water', 'Refuel LNG/MGO bunkers and top up potable water tanks between voyages while observing fire precautions.'],
+      ['Mooring line tension', 'Run head, stern, breast, and spring lines to dock bollards and adjust winches as tidal heights rise and fall.'],
+      ['Tugboat escort ops', 'Call harbor tugs to push, pull, or brake the bow and stern during strong gusts inside narrow turning basins.'],
+      ['Waste & provisions load', 'Coordinate cargo doors and forklift staging schedules so turnaround completes on time before departure.'],
+      ['Clearance & unberthing', 'Confirm harbor control release, retract gangways, single up mooring lines, test thrusters, and depart safely.']
+    ]
+  };
+
+  const renderMechanics = (cat) => {
+    byId('mechanics-grid').innerHTML = MECHANICS[cat]
+      .map(([title, body]) => `<div class="mechanic-row"><h4>${title}</h4><p>${body}</p></div>`)
+      .join('');
+  };
+  qsa('[data-mech]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      qsa('[data-mech]').forEach((b) => b.classList.toggle('active', b === btn));
+      renderMechanics(btn.dataset.mech);
+    });
+  });
+  renderMechanics('propulsion');
+
+  // Interactive MVZ Ship Cross-Section Inspector
+  const ZONES = {
+    fore: {
+      title: 'MVZ 1 · Fore Section (Bridge, Bow & Helideck)',
+      desc: 'Houses the primary navigation bridge, forward anchor windlass deck, bow thrusters, collision bulkhead, crew mess, and forward theater muster station.',
+      specs: [['Muster station', 'Station A (Forward)'], ['Fire suppression', 'Hi-Fog mist + sprinklers'], ['Bulkhead rating', 'A-60 watertight'], ['Key decks', 'Bridge, Helideck, Anchor']]
+    },
+    midfwd: {
+      title: 'MVZ 2 · Mid-Forward (Safety Center & Forward Engine A)',
+      desc: 'Contains the central safety control center, secondary backup command consoles, medical bay, Forward Engine Room A, and lifeboat davits 1–4.',
+      specs: [['Muster station', 'Station B (Atrium / Boat Deck)'], ['Fire suppression', 'CO₂ (Engine A) + A-60 doors'], ['Bulkhead rating', 'Double watertight division'], ['Key decks', 'Engine A, Safety Ctr, Medical']]
+    },
+    midaft: {
+      title: 'MVZ 3 · Mid-Aft (Engine Room B & Main Galley)',
+      desc: 'Separated SRtP machinery space containing Engine Room B, backup diesel generators, main galley ranges, dining halls, and lifeboat davits 5–8.',
+      specs: [['Muster station', 'Station C (Promenade)'], ['Fire suppression', 'Ansul galley + water-mist'], ['Bulkhead rating', 'A-60 fire curtain separation'], ['Key decks', 'Engine B, Galley, Generator']]
+    },
+    aft: {
+      title: 'MVZ 4 · Aft Section (Azipods, Steering & Fast Rescue)',
+      desc: 'Encloses aft propulsion pod trunks, steering gear compartment, mooring winch deck, rear theater lounges, and fast rescue boat launch cranes.',
+      specs: [['Muster station', 'Station D (Aft Lounge)'], ['Fire suppression', 'CO₂ pod room + fire mains'], ['Bulkhead rating', 'Stern gland watertight seal'], ['Key decks', 'Azipods, Steering, Mooring']]
+    }
+  };
+
+  let activeZone = 'fore';
+  const selectZone = (key) => {
+    if (!ZONES[key]) return;
+    activeZone = key;
+    const z = ZONES[key];
+    qsa('[data-zone]').forEach((b) => b.classList.toggle('active', b.dataset.zone === key));
+    qsa('[data-zone-svg]').forEach((g) => g.classList.toggle('active', g.dataset.zoneSvg === key));
+    byId('zone-title').textContent = z.title;
+    byId('zone-desc').textContent = z.desc;
+    byId('zone-specs').innerHTML = z.specs.map(([k, v]) => `<div class="spec-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
+  };
+
+  qsa('[data-zone]').forEach((btn) => btn.addEventListener('click', () => selectZone(btn.dataset.zone)));
+  qsa('[data-zone-svg]').forEach((g) => g.addEventListener('click', () => selectZone(g.dataset.zoneSvg)));
+  selectZone('fore');
 
   /* 8. SOLAS Safety Filter */
   const safetyItems = qsa('#safety-grid .safety-item');
@@ -3042,10 +3469,71 @@
     });
   });
 
-  /* 9. Muster Checklist & Web Audio 7-Short-1-Long Signal Synthesizer */
-  qsa('.muster-check input').forEach((chk) => {
-    chk.addEventListener('change', () => chk.closest('.muster-check').classList.toggle('done', chk.checked));
-  });
+  /* 9. Interactive Emergency Drills & Web Audio Horn Synthesizer (Muster + COLREG signals) */
+  const DRILLS = {
+    muster: {
+      desc: 'Seven short blasts followed by one prolonged blast signals passengers and crew to proceed to assigned muster stations.',
+      steps: [
+        'Put on warm clothing and collect assigned lifejacket',
+        'Take stairways only (elevators locked out automatically)',
+        'Check in at assigned muster station for crew headcount',
+        'Stand by for officer PA instructions or davit boarding'
+      ]
+    },
+    fire: {
+      desc: 'Engine Room Fire drill: isolate the affected Main Vertical Zone and maintain propulsion via Safe Return to Port redundancy.',
+      steps: [
+        'Sound zone alarm and confirm smoke/heat sensor location',
+        'Close A-60 fire doors, fuel quick-shutoff, and ventilation dampers',
+        'Evacuate space before CO₂ / water-mist fixed suppression countdown',
+        'Transfer propulsion load to the intact engine room bus'
+      ]
+    },
+    flood: {
+      desc: 'Hull Breach drill: isolate watertight bulkheads, monitor metacentric height (GM), and balance vessel list angle.',
+      steps: [
+        'Close all remote watertight bulkhead doors from bridge console',
+        'Engage high-capacity bilge pumps on affected compartments',
+        'Monitor dynamic list and free-surface warning on GM meter',
+        'Balance port/starboard heel with cross-flooding valves'
+      ]
+    },
+    abandon: {
+      desc: 'Abandon Ship Prep: only authorized by the Master when Safe Return to Port capability is completely exhausted.',
+      steps: [
+        'Confirm full passenger headcount with SAT across all muster stations',
+        'Don immersion suits (cold-water zones) and secure lifejacket lights',
+        'Broadcast Mayday DSC alert and activate EPIRB + SART beacons',
+        'Swing gravity davits clear and lower loaded craft under crew control'
+      ]
+    }
+  };
+
+  let activeDrill = 'muster';
+  const updateDrillProgress = () => {
+    const chks = qsa('#drill-checklist input');
+    const done = Array.from(chks).filter((c) => c.checked).length;
+    byId('drill-progress').textContent = `${done} / ${chks.length} steps complete`;
+  };
+
+  const renderDrill = (key) => {
+    activeDrill = key;
+    const d = DRILLS[key];
+    qsa('[data-drill]').forEach((b) => b.classList.toggle('active', b.dataset.drill === key));
+    byId('drill-desc').textContent = d.desc;
+    const ul = byId('drill-checklist');
+    ul.innerHTML = d.steps.map((s) => `<li><label class="muster-check"><input type="checkbox"><span>${s}</span></label></li>`).join('');
+    qsa('input', ul).forEach((chk) => {
+      chk.addEventListener('change', () => {
+        chk.closest('.muster-check').classList.toggle('done', chk.checked);
+        updateDrillProgress();
+      });
+    });
+    updateDrillProgress();
+  };
+
+  qsa('[data-drill]').forEach((btn) => btn.addEventListener('click', () => renderDrill(btn.dataset.drill)));
+  renderDrill('muster');
 
   let audioCtx = null;
   let signalTimers = [];
@@ -3061,68 +3549,80 @@
       audioCtx = null;
     }
     signalStatus.textContent = 'Idle';
+    byId('whistle-readout').textContent = 'Standby';
   };
 
-  byId('stop-signal-btn').addEventListener('click', stopSignal);
+  const playHornTone = (ctx, startOffsetSec, durSec) => {
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    osc1.type = 'sawtooth';
+    osc2.type = 'triangle';
+    osc1.frequency.value = 185;
+    osc2.frequency.value = 233;
+    filter.type = 'lowpass';
+    filter.frequency.value = 480;
+    const t0 = ctx.currentTime + startOffsetSec;
+    gain.gain.setValueAtTime(0.001, t0);
+    gain.gain.linearRampToValueAtTime(0.09, t0 + 0.04);
+    gain.gain.setValueAtTime(0.08, t0 + durSec - 0.06);
+    gain.gain.linearRampToValueAtTime(0.001, t0 + durSec);
+    osc1.connect(filter);
+    osc2.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    osc1.start(t0);
+    osc2.start(t0);
+    osc1.stop(t0 + durSec + 0.02);
+    osc2.stop(t0 + durSec + 0.02);
+  };
 
-  byId('play-signal-btn').addEventListener('click', () => {
+  const playMusterSignal = () => {
     stopSignal();
     const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextCtor) {
-      audioCtx = new AudioContextCtor();
-    }
+    if (AudioContextCtor) audioCtx = new AudioContextCtor();
     signalStatus.textContent = 'Playing: 7 short, 1 long';
-
     let t = 0;
-    const shortDur = 360;
-    const gap = 220;
-    const longDur = 1400;
-
-    const scheduleBlast = (idx, startMs, durMs) => {
-      signalTimers.push(setTimeout(() => {
-        blastBars[idx].classList.add('active');
-        if (audioCtx) {
-          const osc1 = audioCtx.createOscillator();
-          const osc2 = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc1.type = 'sawtooth';
-          osc2.type = 'triangle';
-          osc1.frequency.value = 185;
-          osc2.frequency.value = 233;
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.value = 480;
-          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          gain.gain.linearRampToValueAtTime(0.09, audioCtx.currentTime + 0.04);
-          gain.gain.setValueAtTime(0.08, audioCtx.currentTime + (durMs / 1000) - 0.06);
-          gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + (durMs / 1000));
-          osc1.connect(filter);
-          osc2.connect(filter);
-          filter.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc1.start();
-          osc2.start();
-          osc1.stop(audioCtx.currentTime + durMs / 1000 + 0.02);
-          osc2.stop(audioCtx.currentTime + durMs / 1000 + 0.02);
-        }
-      }, startMs));
-
-      signalTimers.push(setTimeout(() => {
-        blastBars[idx].classList.remove('active');
-      }, startMs + durMs));
-    };
-
     for (let i = 0; i < 7; i++) {
-      scheduleBlast(i, t, shortDur);
-      t += shortDur + gap;
+      const idx = i;
+      const startMs = t;
+      signalTimers.push(setTimeout(() => blastBars[idx].classList.add('active'), startMs));
+      signalTimers.push(setTimeout(() => blastBars[idx].classList.remove('active'), startMs + 360));
+      if (audioCtx) playHornTone(audioCtx, startMs / 1000, 0.36);
+      t += 580;
     }
-    scheduleBlast(7, t, longDur);
-    t += longDur + 120;
-    signalTimers.push(setTimeout(() => {
-      stopSignal();
-      signalStatus.textContent = 'Completed';
-    }, t));
-  });
+    const longStart = t;
+    signalTimers.push(setTimeout(() => blastBars[7].classList.add('active'), longStart));
+    signalTimers.push(setTimeout(() => blastBars[7].classList.remove('active'), longStart + 1400));
+    if (audioCtx) playHornTone(audioCtx, longStart / 1000, 1.4);
+    signalTimers.push(setTimeout(() => { stopSignal(); signalStatus.textContent = 'Completed'; }, longStart + 1520));
+  };
+
+  const playColregWhistle = (code) => {
+    stopSignal();
+    const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextCtor) audioCtx = new AudioContextCtor();
+    const map = {
+      '1': { label: '1 Short: Altering Starboard', count: 1, dur: 0.45 },
+      '2': { label: '2 Short: Altering Port', count: 2, dur: 0.45 },
+      '3': { label: '3 Short: Operating Astern', count: 3, dur: 0.45 },
+      'fog': { label: '1 Prolonged: Restricted Visibility', count: 1, dur: 1.5 }
+    };
+    const cfg = map[code];
+    if (!cfg) return;
+    byId('whistle-readout').textContent = cfg.label;
+    let t = 0;
+    for (let i = 0; i < cfg.count; i++) {
+      if (audioCtx) playHornTone(audioCtx, t, cfg.dur);
+      t += cfg.dur + 0.25;
+    }
+    signalTimers.push(setTimeout(() => { stopSignal(); }, t * 1000 + 100));
+  };
+
+  qsa('[data-whistle]').forEach((btn) => btn.addEventListener('click', () => playColregWhistle(btn.dataset.whistle)));
+  byId('stop-signal-btn').addEventListener('click', stopSignal);
+  byId('play-signal-btn').addEventListener('click', playMusterSignal);
 
   /* 10. SAT Advisory Scenario Simulator */
   const SCENARIOS = {
@@ -3254,65 +3754,561 @@
     });
   });
 
-  /* 14. Upgraded Zero-Latency Assistant Drawer (30+ entries, weighted scoring, copy, Ctrl+K) */
+  /* 14. Supercharged Pre-Indexed Assistant Engine (Commands, Calculators, Inverted Index, Trigrams, Multi-Intent, localStorage Persistence) */
   const drawer = byId('assistant-drawer');
   const backdrop = byId('drawer-backdrop');
   const chatLog = byId('chat-log');
   const chatInput = byId('chat-input');
   const chatForm = byId('chat-form');
+  const CHAT_STORE_KEY = 'p2027_assistant_history_v2';
+
+  const RELEASE_DISPLAY = 'No exact release day or month announced yet (Day: TBA / Month: TBA / Year: 2027)';
+
+  const SYNONYMS = {
+    date: ['release', 'launch', 'when', 'month', 'moth', 'year', 'yr', 'day', 'schedule', 'calendar', 'eta', 'countdown', 'days', 'hours', 'minutes'],
+    fast: ['speed', 'faster', '100x', 'performance', 'fps', 'lag', 'smooth', 'optimize', 'lod', 'streaming', 'load'],
+    ship: ['vessel', 'cruise', 'liner', 'boat', 'fleet', 'expedition', 'mega', 'resort', 'hull', 'tonnage', 'length', 'azipod'],
+    ai: ['sat', 'bot', 'assistant', 'copilot', 'smart', 'smarter', 'intelligence', 'anomaly', 'hazard', 'audit'],
+    safe: ['safety', 'solas', 'emergency', 'drill', 'evac', 'evacuation', 'muster', 'lifeboat', 'liferaft', 'davit', 'mvz'],
+    horn: ['signal', 'blast', 'blasts', 'seven', 'whistle', 'alarm', 'siren', 'sound', 'audio'],
+    bridge: ['radar', 'ais', 'ecdis', 'cpa', 'tcpa', 'telegraph', 'heading', 'compass', 'helm', 'watch', 'bnwas', 'rudder', 'stabilizer'],
+    weather: ['storm', 'squall', 'fog', 'wind', 'swell', 'gale', 'wave', 'visibility', 'roll'],
+    crew: ['role', 'roles', 'rank', 'ranks', 'captain', 'master', 'officer', 'engineer', 'license', 'certification', 'job'],
+    port: ['harbor', 'harbour', 'dock', 'docking', 'tug', 'pilot', 'mooring', 'anchor', 'tender', 'gangway', 'shore', 'bunker'],
+    fire: ['smoke', 'suppression', 'damper', 'hose', 'extinguish', 'heat', 'burn', 'co2', 'mist', 'mvz', 'galley'],
+    flood: ['flooding', 'damage', 'breach', 'bulkhead', 'watertight', 'pump', 'list', 'stability', 'subdivision', 'gm'],
+    security: ['isps', 'keycard', 'cctv', 'marsec', 'camera', 'screening', 'threat'],
+    radio: ['gmdss', 'epirb', 'sart', 'vhf', 'dsc', 'distress', 'mayday', 'beacon', 'sar'],
+    power: ['generator', 'blackout', 'electric', 'battery', 'ups', 'lighting', 'pa'],
+    mob: ['overboard', 'williamson', 'recovery', 'lifebuoy', 'drowning', 'rescue', 'helideck', 'medical']
+  };
+
+  const expandWord = (w) => {
+    const out = new Set([w]);
+    for (const [root, list] of Object.entries(SYNONYMS)) {
+      if (root === w || list.includes(w)) {
+        out.add(root);
+        for (const syn of list) out.add(syn);
+      }
+    }
+    return out;
+  };
 
   const KB = [
-    { k: ['hello', 'hi', 'hey', 'start', 'help'], r: "Welcome aboard. I know the full Project 2027 plan: realism, physics, bridge radar, fleet classes, crew roles, SOLAS safety, Safe Return to Port, SAT shipboard AI, speed targets, and roadmap. Type 'search ' plus any topic for a live Google link." },
-    { k: ['yes or no', 'happening', 'making it', 'confirmed', 'real', 'launch', 'release', 'when', '2027'], r: "Yes. Tableboard Studios has confirmed Cruise Ship Simulator: Project 2027 as its major ground-up overhaul on Roblox, targeting 2027." },
-    { k: ['realistic', 'realism', 'physics', 'buoyancy', 'roll', 'pitch', 'wake', 'hydrodynamics'], r: "Project 2027 is engineered as a maritime simulator first: buoyancy, roll and pitch in live swell, windage, squat in shallow water, rudder turning circles, and anchors that grip the seabed." },
-    { k: ['revamp', 'overhaul', 'rebuild', 'major', 'legacy', 'replace', 'different'], r: "The revamp retires legacy scripts completely in favor of one unified simulation core, chunk-streamed oceans, walkable engine rooms, SOLAS safety systems, crew licensing, and SAT shipboard AI." },
-    { k: ['speed', 'faster', '100x', 'performance', 'lag', 'fps', 'lod', 'streaming', 'loading'], r: "Performance targets 100x smarter event-driven AI scheduling and 100x faster incremental world streaming—zero mid-voyage loading screens, geometry instancing, and adaptive LOD for lower-end devices." },
-    { k: ['bridge', 'radar', 'ecdis', 'ais', 'cpa', 'tcpa', 'telegraph', 'horn', 'whistle'], r: "The navigation bridge features X-Band/S-Band radar, AIS targets with CPA/TCPA plotting, ECDIS chart overlays, depth sounder, engine telegraph, fog whistle signals, and BNWAS watch alarms." },
-    { k: ['weather', 'storm', 'fog', 'swell', 'gale', 'night', 'visibility'], r: "Dynamic weather drives fog banks, squall lines, gale crosswinds, roll angles, visibility limits, and fin stabilizer demand hour by hour." },
-    { k: ['port', 'harbor', 'tug', 'pilot', 'mooring', 'docking', 'anchor', 'tender'], r: "Living ports feature harbor tugs, pilot boat transfers, mooring lines, gangway screening, tender launches, currents, and reactive AIS vessel traffic." },
-    { k: ['fleet', 'cruise ship', 'ocean liner', 'expedition', 'vessel', 'ships', 'classes'], r: "Three core classes highlight the rebuilt fleet: Modern Cruise Ships (318 m, twin azipods, high windage), Ocean Liners (345 m, 26 kn deep-draft speed), and Expedition Vessels (138 m, polar-capable agility)." },
-    { k: ['crew', 'roles', 'captain', 'officer', 'engineer', 'economy', 'rank', 'license', 'certification'], r: "Ranks unlock operational duties rather than cosmetics: Master/Captain commands the ship, Bridge Officers run watches and AIS, Chief Engineers manage dual engine rooms and ballast, and Safety Officers lead drills and fire teams." },
-    { k: ['safety', 'solas', 'drill', 'emergency', 'evacuation'], r: "Safety works as one interconnected system grounded in real SOLAS practice: Safe Return to Port, muster procedures, davit lifeboats, watertight subdivision, fire zones, ISPS security, watch alarms, and GMDSS distress." },
-    { k: ['safe return', 'srtp', 'dual engine', 'backup bridge', 'own power', 'safety center'], r: "Safe Return to Port treats the ship as its own best lifeboat using separated dual engine rooms, a secondary backup bridge, and a central safety center so a single casualty limps home under power." },
-    { k: ['muster', 'signal', 'blast', 'seven short', 'lifejacket', 'assembly'], r: "The general emergency signal is seven short blasts followed by one prolonged blast. You can listen to a Web Audio demo inside the Safety section and walk through the interactive muster checklist." },
-    { k: ['lifeboat', 'davit', 'liferaft', 'immersion', 'rescue boat', 'capacity'], r: "Lifeboats launch under physics on gravity davits and follow SOLAS capacity logic—boats plus inflatable liferaft canisters, fast rescue boats, immersion suits, and deck lifejacket stations." },
-    { k: ['fire', 'smoke', 'damper', 'hose', 'suppression'], r: "Fire suppression operates per zone with smoke/heat detectors, closing fire doors, ventilation dampers, pressurized hoses, and fixed engine room extinguishing systems." },
-    { k: ['flooding', 'damage', 'watertight', 'bulkhead', 'list', 'pump', 'stability', 'subdivision'], r: "Flooding follows watertight subdivision with cross-flood valves, free-surface effects, dynamic list angle, and bilge pump discharge capacity." },
-    { k: ['man overboard', 'mob', 'williamson', 'recovery'], r: "Man overboard triggers an instant ECDIS marker, lifebuoy smoke/light drop, Williamson turn recovery track overlay, VHF alert, and fast rescue boat launch." },
-    { k: ['isps', 'security', 'keycard', 'gangway', 'cctv', 'marsec'], r: "The ISPS security layer brings restricted-area keycards, gangway passenger screening, bridge CCTV walls, and escalating security levels." },
-    { k: ['gmdss', 'epirb', 'sart', 'vhf', 'dsc', 'distress', 'mayday'], r: "GMDSS communication includes VHF DSC distress calls, EPIRB beacons, and SART radar transponders that trigger simulated search-and-rescue responses." },
-    { k: ['sat', 'shipboard ai', 'assistant ai', 'copilot', 'hazard', 'anomaly', 'audit', 'log'], r: "SAT (Shipboard Assistant) provides hazard prediction, guided musters, multilingual passenger safety Q&A, officer checklists, anomaly watch, and audit-grade logs. Key rule: SAT advises, humans decide." },
-    { k: ['power', 'generator', 'blackout', 'emergency lighting', 'pa'], r: "Emergency electrical backups include automatic diesel generators, UPS bridge instruments, low-location corridor escape lighting, and an independent PA circuit." },
-    { k: ['roadmap', 'phase', 'timeline', 'progress', 'status'], r: "Five phases: (1) Engine core rebuild (80%, in build), (2) SOLAS safety systems (15%, queued), (3) SAT shipboard AI, (4) Fleet & living ports rework, and (5) Project 2027 launch." },
-    { k: ['studio', 'tableboard', 'roblox', 'developer', 'who'], r: "Tableboard Studios develops Cruise Ship Simulator on Roblox. Project 2027 is the studio's largest architectural overhaul." },
-    { k: ['training', 'real tragedy', 'game'], r: "Project 2027 simulates safety procedures and never depicts real-world tragedies. It is a game inspired by SOLAS conventions, not a certified training device." },
-    { k: ['website', 'site', 'offline', 'fast', 'compression', 'keyboard'], r: "This revamped site serves Brotli/Gzip pre-compressed HTML directly from server memory, caches images immutably, runs zero external API calls for the assistant, and supports Ctrl+K / Cmd+K shortcuts." },
-    { k: ['search', 'google', 'lookup', 'find'], r: "Start your message with 'search ' followed by any topic (for example: 'search COLREG rule 15') and I will generate a direct Google search link." },
-    { k: ['thanks', 'thank you', 'awesome', 'great', 'nice', 'cool'], r: "Glad to help. Ask about any bridge instrument, vessel class, safety system, or roadmap phase anytime." }
+    {
+      id: 'greet',
+      t: 'Welcome',
+      k: ['hello', 'hi', 'hey', 'start', 'greetings', 'yo'],
+      r: `Welcome aboard. Release date is ${RELEASE_DISPLAY}. Ask me multi-topic questions, run live controls ("set weather gale", "play muster", "show mega resort"), convert units ("20 knots to mph"), or type "help" for all commands.`,
+      more: 'Try asking: "release date and what is SAT?", "stopping distance 22 knots", or "current bridge status".',
+      next: ['Commands & help', 'Release date / month / year', 'Current bridge status']
+    },
+    {
+      id: 'commands',
+      t: 'Commands & calculators',
+      k: ['help', 'commands', 'command', 'controls', 'calculator', 'convert', 'what can you do'],
+      r: 'Live controls: "set speed full / half / slow / stop / astern", "set weather calm / moderate / gale / fog", "stabilizers on/off", "play muster", "stop horn", "show mega resort / cruise / liner / expedition", "imperial / metric", "inspect mvz 1-4", "start fire/flood/abandon drill".\n\nCalculators: "20 knots to mph", "12 nm to km", "stopping distance 22 knots".\nWeb lookup: "search <topic>".',
+      more: 'Ask "tell me more" right after any answer for deeper technical notes, or press Ctrl+K / Cmd+K anytime to toggle this drawer.',
+      next: ['Set speed full ahead', '22 knots to mph', 'Show Mega Resort']
+    },
+    {
+      id: 'release',
+      t: 'Release date',
+      link: { href: '#top', label: 'Jump to countdown' },
+      k: ['release', 'launch', 'date', 'month', 'moth', 'year', 'day', 'when', 'eta', 'countdown', 'days', 'happening', 'confirmed', 'making', '2027', 'yes or no'],
+      r: () => {
+        const d = byId('cd-d').textContent, h = byId('cd-h').textContent, m = byId('cd-m').textContent, s = byId('cd-s').textContent;
+        const past = Date.now() >= targetMs;
+        return past
+          ? `No exact release day or month has been announced yet (TBA / TBA / 2027). The 2027 release window is underway (${d}d ${h}h ${m}m ${s}s into 2027).`
+          : `No exact release day or month has been announced yet (TBA / TBA / 2027). Countdown to the start of the 2027 window: ${d} days, ${h} hours, ${m} minutes, ${s} seconds.`;
+      },
+      more: 'Tableboard Studios confirmed Project 2027 is in development targeting 2027, but has not announced a specific launch day or month yet.',
+      next: ['Roadmap phases', 'Revamp overview', '100x faster targets']
+    },
+    {
+      id: 'live_bridge',
+      t: 'Live bridge status',
+      link: { href: '#bridge', label: 'Open bridge console' },
+      k: ['current', 'status', 'telemetry', 'knots', 'rpm', 'now', 'active', 'target', 'selected', 'radar', 'speed', 'weather', 'visibility', 'roll', 'rudder', 'stabilizer'],
+      r: () => {
+        const tg = TELEGRAPH[bridgeState.telegraph];
+        const wx = WEATHER[bridgeState.weather];
+        const c = CONTACTS[bridgeState.contact];
+        const rng = (c.baseRange * (bridgeState.range / 6)).toFixed(1);
+        const effRoll = bridgeState.stabilizers ? (wx.roll * 0.48).toFixed(1) : wx.roll.toFixed(1);
+        return `Live bridge: ${tg.label} (${tg.kn.toFixed(1)} kn, ${tg.rpm} RPM) | Rudder ${bridgeState.rudder}° | Stabilizers ${bridgeState.stabilizers ? 'ON' : 'OFF'} | Weather ${wx.label} (roll ±${effRoll}°, vis ${wx.vis}) | Radar ${bridgeState.range} NM tracking ${c.name} at ${c.brg} / ${rng} NM (CPA ${c.cpa}, TCPA ${c.tcpa}).\nActive Fleet: ${FLEET[activeFleet].name} | Active MVZ: ${activeZone.toUpperCase()} | Drill: ${activeDrill}.`;
+      },
+      more: 'Control it directly from chat: try "set weather gale", "stabilizers on", or "set speed full ahead".',
+      next: ['Stabilizers on', 'Set weather gale', 'COLREG whistle signals']
+    },
+    {
+      id: 'realism',
+      t: 'Physics & realism',
+      link: { href: '#systems', label: 'View engine pillars' },
+      k: ['realistic', 'realism', 'physics', 'buoyancy', 'roll', 'pitch', 'wake', 'hydrodynamics', 'turning', 'squat', 'windage', 'drag'],
+      r: 'Project 2027 behaves like a genuine maritime simulator: 6-DOF buoyancy, wave-coupled roll and pitch, shallow-water squat, speed-dependent turning circles, high-superstructure windage, azipod thrust vectors, and anchors that bite.',
+      more: 'Instead of flat arcade steering, rudder authority and stopping distance respond continuously to hull displacement, draft, swell angle, and crosswind speed.',
+      next: ['Bridge radar', 'Fleet classes', 'Weather & sea state']
+    },
+    {
+      id: 'mega',
+      t: 'Mega Resort & 4-class fleet',
+      link: { href: '#systems', label: 'Inspect fleet specs' },
+      k: ['mega', 'resort', 'flagship', 'biggest', 'largest', 'triple azipod', 'mes'],
+      r: 'Mega Resort Class is the largest Project 2027 hull: 362 m long, 228,000 GT, 9.3 m draft, 22.0 kn service speed, triple azipods + 4 bow thrusters, carrying 5,600 guests and 2,100 crew with Marine Evacuation Systems (MES) plus full SRtP dual centers.',
+      more: 'Toggle Metric / Imperial units right inside the Fleet Classes panel or type "show mega resort" and "imperial" in chat.',
+      next: ['Show Mega Resort', 'Switch to Imperial', 'Stopping distance 22 knots']
+    },
+    {
+      id: 'mvz',
+      t: 'Main Vertical Zones (MVZ) & fire containment',
+      link: { href: '#systems', label: 'Inspect deck cross-section' },
+      k: ['mvz', 'vertical zone', 'cross section', 'deck plan', 'bulkhead', 'a-60', 'co2', 'water mist', 'hi-fog', 'ansul'],
+      r: 'Ships are split into 4 Main Vertical Zones separated by A-60 rated watertight and fire-resistant bulkheads: MVZ 1 Fore (Bridge, Helideck, Station A), MVZ 2 Mid-Fwd (Safety Center, Medical, Engine A, Station B), MVZ 3 Mid-Aft (Engine B, Galley, Generators, Station C), and MVZ 4 Aft (Azipods, Steering, Fast Rescue, Station D).',
+      more: 'Type "inspect mvz 2" or click any zone on the interactive ship cross-section diagram in section 03.',
+      next: ['Inspect MVZ 2', 'CO2 & fire suppression', 'GM stability & flooding']
+    },
+    {
+      id: 'gm',
+      t: 'GM stability & cross-flooding',
+      link: { href: '#safety', label: 'See stability system' },
+      k: ['gm', 'metacentric', 'heel', 'list', 'free surface', 'cross flood', 'capsize', 'ballast'],
+      r: 'Project 2027 tracks live metacentric height (GM) during flooding and sharp turns. Asymmetric water intake triggers free-surface warnings and dynamic listing that engineers counter with bilge pumps and cross-flooding valves.',
+      more: 'Try the Hull Breach drill inside section 04 (Emergency Procedure & Signal Console).',
+      next: ['Start flood drill', 'Safe Return to Port', 'Inspect MVZ 3']
+    },
+    {
+      id: 'medevac',
+      t: 'Medical bay & helideck',
+      link: { href: '#safety', label: 'See evacuation systems' },
+      k: ['medical', 'hospital', 'helideck', 'helicopter', 'winch', 'medevac', 'defibrillator', 'aed', 'isolation'],
+      r: 'Every major ship includes an onboard medical bay with isolation wing, public-deck AED lockers, and an illuminated forward helicopter winch deck area supporting simulated coastal medevac operations.',
+      more: 'During heavy gale winds, SAT advises officers to verify deck lighting and crosswind clearance before winch operations.',
+      next: ['Fast rescue boats', 'Man overboard', 'SAT shipboard AI']
+    },
+    {
+      id: 'lll',
+      t: 'Dynamic escape lighting (LLL)',
+      link: { href: '#safety', label: 'See safety directory' },
+      k: ['lll', 'low location', 'escape route', 'corridor arrows', 'photoluminescent', 'exit'],
+      r: 'Dynamic low-location floor lighting automatically shifts corridor arrow paths away from smoke-logged staircases or closed A-60 fire doors, guiding passengers toward clear muster stations and boat decks.',
+      more: 'Backed by emergency UPS circuits so route guidance stays illuminated even during a main generator blackout.',
+      next: ['Emergency power', 'Muster signal & drill', 'MVZ fire zones']
+    },
+    {
+      id: 'portops',
+      t: 'Port turnaround & shore power',
+      link: { href: '#systems', label: 'Explore port ops' },
+      k: ['turnaround', 'shore power', 'bunkering', 'lng', 'mgo', 'provisions', 'waste', 'bollard', 'spring line', 'unberthing'],
+      r: 'Between voyages, ships run complete port turnaround: high-voltage shore power hookup, LNG/MGO bunkering, fresh water replenishment, cargo door provisions loading, mooring line winch tensioning, and tug-escorted unberthing.',
+      more: 'Explore all four operational tabs inside "In-depth gameplay & simulation systems" under section 03.',
+      next: ['Living ports & tugs', 'Crew roles', 'Fleet classes']
+    },
+    {
+      id: 'hotel',
+      t: 'Passenger & hotel operations',
+      link: { href: '#systems', label: 'Explore hotel systems' },
+      k: ['passenger', 'hotel', 'lido', 'pool', 'dining', 'theater', 'embarkation', 'satisfaction', 'hvac', 'stateroom'],
+      r: 'Autonomous passengers move across staterooms, dining rooms, theaters, and open decks on schedule. Strong winds trigger open-deck closures, HVAC shares generator load with propulsion, and smooth arrivals/drills boost guest satisfaction ratings.',
+      more: 'At anchor-only ports, dual-purpose tender launches ferry passengers back and forth between ship and pier.',
+      next: ['Weather effects', 'Living ports & tugs', 'Fleet classes']
+    },
+    {
+      id: 'revamp',
+      t: 'Major revamp',
+      link: { href: '#overview', label: 'See comparison table' },
+      k: ['revamp', 'overhaul', 'rebuild', 'major', 'legacy', 'replace', 'different', 'update', 'patch', 'architecture'],
+      r: 'It is a complete ground-up replacement: legacy scripts are retired and rebuilt on one deterministic world state unifying water physics, walkable interiors, dual engine rooms, SOLAS safety, living harbors, crew licensing, and SAT AI.',
+      more: 'Check section 01 to toggle between the side-by-side Legacy vs Project 2027 comparison table and the Project 2027-only architecture view.',
+      next: ['100x faster targets', 'Roadmap phases', 'Fleet classes']
+    },
+    {
+      id: 'speed',
+      t: '100x speed & performance',
+      link: { href: '#speed', label: 'View speed targets' },
+      k: ['speed', 'faster', '100x', 'performance', 'lag', 'fps', 'lod', 'streaming', 'loading', 'smooth', 'device', 'mobile', 'hardware', 'optimize'],
+      r: 'Engineering targets: 100x smarter event-driven AI scheduling and 100x faster chunk-based world streaming. Ships cross open ocean with zero mid-voyage loading screens, backed by geometry instancing and adaptive LOD.',
+      more: 'When frame times climb inside dense harbors, adaptive detail tiers automatically trim distant interiors while keeping bridge instruments sharp and responsive.',
+      next: ['Live site speed', 'Major revamp', 'What is SAT?']
+    },
+    {
+      id: 'bridge',
+      t: 'Bridge systems & radar',
+      link: { href: '#bridge', label: 'Try bridge radar' },
+      k: ['bridge', 'radar', 'ecdis', 'ais', 'cpa', 'tcpa', 'telegraph', 'depth', 'sounder', 'compass', 'helm', 'colreg'],
+      r: 'The working bridge includes X-Band/S-Band radar, clickable AIS targets with CPA/TCPA readouts, ECDIS chart overlays, depth sounder, engine telegraph, standardized COLREG sound signals, PA controls, and BNWAS watch alarms.',
+      more: 'Every alarm expects an officer response—ignoring watch timers or collision bearings escalates through bridge procedures.',
+      next: ['Current bridge status', 'GMDSS & distress', 'Weather & sea state']
+    },
+    {
+      id: 'weather',
+      t: 'Dynamic weather',
+      link: { href: '#bridge', label: 'Test sea states' },
+      k: ['weather', 'storm', 'squall', 'fog', 'swell', 'gale', 'night', 'visibility', 'wind', 'rain', 'wave'],
+      r: 'Dynamic weather evolves hour by hour: fog banks cut visibility below 0.5 NM, squalls push gusts over 40 knots, and heavy swells amplify roll angles until fin stabilizers are engaged and speed is reduced.',
+      more: 'SAT cross-references approaching weather cells to issue pre-storm advisories for securing open decks and alerting the engine room.',
+      next: ['Live bridge status', 'SAT advisory AI', 'Muster signal demo']
+    },
+    {
+      id: 'port',
+      t: 'Living ports & tugs',
+      link: { href: '#systems', label: 'Explore harbors' },
+      k: ['port', 'harbor', 'harbour', 'tug', 'pilot', 'mooring', 'dock', 'docking', 'anchor', 'tender', 'current', 'breakwater'],
+      r: 'Ports run as living ecosystems featuring escort tugs, pilot launch transfers, mooring line tension, gangway ISPS screening, harbor currents, tender deployments, and reactive AIS vessel traffic.',
+      more: 'Unlike static docks, vessels respond to shallow-water squat and lateral wind drift during tight berth approaches.',
+      next: ['Fleet classes', 'ISPS security', 'Crew roles']
+    },
+    {
+      id: 'fleet',
+      t: 'Fleet classes',
+      link: { href: '#systems', label: 'Compare vessels' },
+      k: ['fleet', 'cruise', 'ocean', 'liner', 'expedition', 'vessel', 'ships', 'ship', 'classes', 'length', 'tonnage', 'azipod', 'specs'],
+      r: 'Three headline classes: Modern Cruise Ship (318 m, 128,000 GT, 21.5 kn, twin azipods, 3,400 pax), Ocean Liner (345 m, 149,200 GT, 26.0 kn deep-draft Atlantic hull), and Expedition Vessel (138 m, 15,400 GT, ice-class agility).',
+      more: 'Each class simulates distinct windage, turning circles, draft restrictions, propulsion response, and lifeboat capacity layouts.',
+      next: ['Crew roles', 'Safe Return to Port', 'Physics & realism']
+    },
+    {
+      id: 'crew',
+      t: 'Crew economy & ranks',
+      link: { href: '#systems', label: 'Inspect crew roles' },
+      k: ['crew', 'role', 'roles', 'captain', 'master', 'officer', 'engineer', 'economy', 'rank', 'ranks', 'license', 'certification', 'purser', 'deck'],
+      r: 'Ranks gate real ship duties: Master/Captain holds command authority, Bridge Watch Officers run radar/AIS/VHF, Chief Engineers manage dual engine rooms & ballast, and Safety Officers lead drills, fire teams, and ISPS security.',
+      more: 'Progression is earned through watchkeeping competency and operational checks rather than purely cosmetic badges.',
+      next: ['Safe Return to Port', 'Fleet classes', 'Roadmap phases']
+    },
+    {
+      id: 'safety',
+      t: 'SOLAS safety systems',
+      link: { href: '#safety', label: 'Filter safety systems' },
+      k: ['safety', 'solas', 'drill', 'emergency', 'evacuation', 'evac', 'overview safety'],
+      r: 'Ten interconnected SOLAS-grounded systems: Safe Return to Port, proper muster procedure, SOLAS-sized lifesaving capacity, watertight subdivision stability, ISPS security, BNWAS/GMDSS, zoned fire suppression, collision avoidance, MOB recovery, and emergency power.',
+      more: 'Use the Safety section tabs to filter by Evacuation, Damage Control, Navigation & Comms, or Security.',
+      next: ['Safe Return to Port', 'Muster signal demo', 'Fire & flooding']
+    },
+    {
+      id: 'srtp',
+      t: 'Safe Return to Port',
+      link: { href: '#safety', label: 'Open safety systems' },
+      k: ['safe return', 'srtp', 'dual engine', 'backup bridge', 'own power', 'safety center', 'redundancy', 'casualty'],
+      r: 'Safe Return to Port (SRtP) treats the vessel as its own best lifeboat using separated dual engine rooms, a secondary backup bridge, and a central safety center so a single casualty allows returning to harbor under power.',
+      more: 'If Aft Engine Room sustains fire or flooding, the Chief Engineer isolates that space and routes propulsion through the Forward Engine Room bus.',
+      next: ['Flooding & stability', 'Zoned fire suppression', 'Emergency power']
+    },
+    {
+      id: 'muster',
+      t: 'Muster signal & drill',
+      link: { href: '#safety', label: 'Play signal demo' },
+      k: ['muster', 'signal', 'blast', 'blasts', 'seven', 'short', 'long', 'horn', 'whistle', 'alarm', 'lifejacket', 'assembly'],
+      r: 'The general emergency muster alarm is 7 short blasts followed by 1 prolonged blast. Elevators lock out automatically while guests collect lifejackets, take stairways to assigned stations, and check in for headcount.',
+      more: 'Press "Play signal demo" in section 04 (Safety Systems) to hear the exact 7-short-1-long pattern synthesized locally via Web Audio.',
+      next: ['Lifeboats & davits', 'Safe Return to Port', 'What is SAT?']
+    },
+    {
+      id: 'lifeboat',
+      t: 'Lifeboats & davits',
+      link: { href: '#safety', label: 'See evacuation gear' },
+      k: ['lifeboat', 'lifeboats', 'davit', 'davits', 'liferaft', 'raft', 'immersion', 'suit', 'capacity', 'rescue boat'],
+      r: 'Enclosed gravity-davit lifeboats launch under live physics and follow SOLAS capacity logic—boats plus inflatable liferaft canisters, fast rescue boats, immersion suits, and deck-level lifejacket lockers.',
+      more: 'Station boarding verifies seating capacity and release hook clearance before lowering toward sea level.',
+      next: ['Muster signal demo', 'Man overboard', 'SOLAS safety systems']
+    },
+    {
+      id: 'fire',
+      t: 'Fire suppression',
+      link: { href: '#safety', label: 'See damage control' },
+      k: ['fire', 'smoke', 'heat', 'damper', 'hose', 'suppression', 'extinguish', 'machinery fire'],
+      r: 'Fire control is zoned by compartment: smoke and heat detectors trigger automated fire doors, ventilation damper closures, pressurized fire mains, hose teams, and fixed suppression inside engine rooms.',
+      more: 'Isolating ventilation early starves oxygen before transferring load to redundant SRtP spaces.',
+      next: ['Flooding & stability', 'Safe Return to Port', 'SAT advisory AI']
+    },
+    {
+      id: 'flood',
+      t: 'Flooding & stability',
+      link: { href: '#safety', label: 'See subdivision info' },
+      k: ['flooding', 'flood', 'damage', 'watertight', 'bulkhead', 'list', 'pump', 'bilge', 'stability', 'subdivision', 'ballast'],
+      r: 'Compartment flooding respects real watertight bulkheads, cross-flooding valves, free-surface effects, dynamic list angles, and bilge pump discharge capacity—your damage-control calls genuinely change outcomes.',
+      more: 'Counter-flooding and cross-connection valves help reduce dangerous heel angles during hull breach scenarios.',
+      next: ['Safe Return to Port', 'Fire suppression', 'Emergency power']
+    },
+    {
+      id: 'mob',
+      t: 'Man overboard (MOB)',
+      link: { href: '#safety', label: 'See MOB system' },
+      k: ['man overboard', 'mob', 'williamson', 'recovery', 'lifebuoy', 'rescue'],
+      r: 'MOB triggers an immediate ECDIS chart marker, lifebuoy smoke/light release, Williamson turn recovery overlay onto the reciprocal track, VHF urgency alert, and fast rescue boat launch.',
+      more: 'SAT tracks vessel lee-side orientation to help officers position the rescue boat safely away from swell cresting.',
+      next: ['GMDSS & distress', 'SAT advisory AI', 'Bridge systems']
+    },
+    {
+      id: 'isps',
+      t: 'ISPS security',
+      link: { href: '#safety', label: 'Filter security' },
+      k: ['isps', 'security', 'keycard', 'gangway', 'cctv', 'marsec', 'camera', 'screening', 'restricted'],
+      r: 'The ISPS layer adds restricted-area keycard access, gangway passenger screening, bridge CCTV camera walls, and escalating MARSEC security levels as simulated threat posture changes.',
+      more: 'Higher security levels restrict unauthorized deck access and require additional crew patrols.',
+      next: ['Safety Officer role', 'SOLAS safety systems', 'GMDSS & distress']
+    },
+    {
+      id: 'gmdss',
+      t: 'GMDSS & watch alarms',
+      link: { href: '#safety', label: 'Filter nav & comms' },
+      k: ['gmdss', 'epirb', 'sart', 'vhf', 'dsc', 'distress', 'mayday', 'beacon', 'bnwas', 'watch alarm', 'radio'],
+      r: 'Navigation comms include BNWAS bridge watch alarms that escalate if an officer is unresponsive, plus VHF DSC distress calling, EPIRB satellite beacons, and SART radar transponders that trigger SAR responses.',
+      more: 'Standard VHF Channel 16 stays monitored continuously during coastal approaches and open-ocean crossings.',
+      next: ['Bridge systems', 'Man overboard', 'SAT advisory AI']
+    },
+    {
+      id: 'sat',
+      t: 'SAT shipboard AI',
+      link: { href: '#sat', label: 'Try SAT simulator' },
+      k: ['sat', 'shipboard ai', 'assistant ai', 'copilot', 'hazard', 'anomaly', 'audit', 'log', 'multilingual', 'autopilot', 'ai'],
+      r: 'SAT (Shipboard Assistant) covers 6 roles: hazard prediction, guided musters, multilingual passenger safety Q&A, officer copilot checklists, anomaly watch, and audit-grade logs. Core rule: SAT advises; human officers always hold final command.',
+      more: 'Test 5 interactive scenarios (Squall Line, Collision Bearing, Engine Room Fire, MOB, Dense Fog) inside section 05.',
+      next: ['Live bridge status', '100x faster targets', 'Release date / month / year']
+    },
+    {
+      id: 'power',
+      t: 'Emergency power',
+      link: { href: '#safety', label: 'See emergency power' },
+      k: ['power', 'generator', 'blackout', 'emergency lighting', 'ups', 'pa', 'circuit', 'diesel'],
+      r: 'Redundant electrical power includes automatic emergency diesel generators, UPS-backed bridge instruments, low-location corridor escape lighting, and an independent fail-safe PA circuit.',
+      more: 'Chief Engineers balance generator buses manually or via load-sharing to prevent blackout cascades during heavy thruster maneuvering.',
+      next: ['Safe Return to Port', 'Crew roles', 'Flooding & stability']
+    },
+    {
+      id: 'roadmap',
+      t: 'Development roadmap',
+      link: { href: '#roadmap', label: 'Expand roadmap' },
+      k: ['roadmap', 'phase', 'phases', 'timeline', 'progress', 'plan', 'milestone', 'order'],
+      r: 'Five phases targeting 2027 (exact day/month TBA): (1) Engine core rebuild — 80% in build, (2) SOLAS safety systems — 15% queued, (3) SAT shipboard AI, (4) Fleet rebuild & living ports, (5) Project 2027 public launch (date TBA).',
+      more: 'Click any roadmap phase row in section 07 to expand its specific engineering deliverables.',
+      next: ['Release date / month / year', 'Major revamp', '100x faster targets']
+    },
+    {
+      id: 'studio',
+      t: 'Tableboard Studios',
+      k: ['studio', 'tableboard', 'roblox', 'developer', 'who', 'creator', 'team', 'made'],
+      r: 'Tableboard Studios develops Cruise Ship Simulator on Roblox. Project 2027 is the studio’s biggest architectural overhaul, targeting 2027 with the exact day and month still TBA.',
+      more: 'Older subsystems and side builds are consolidated into one maintained platform for Project 2027.',
+      next: ['Release date / month / year', 'Major revamp', 'Fleet classes']
+    },
+    {
+      id: 'site_speed',
+      t: 'Website & assistant engine',
+      k: ['website', 'site', 'offline', 'compression', 'brotli', 'gzip', 'shortcut', 'keyboard', 'chatbot', 'smart', 'smarter', 'how fast'],
+      r: 'This website serves pre-compressed Brotli/Gzip HTML from server RAM with immutable image caching. The assistant uses a pre-indexed in-memory token + trigram engine with typo tolerance, multi-topic synthesis, and live page telemetry—responding in under 1 millisecond.',
+      more: 'Press Ctrl+K (or Cmd+K) anywhere to toggle the assistant, or Escape to close it.',
+      next: ['100x faster targets', 'Release date / month / year', 'Current bridge status']
+    },
+    {
+      id: 'disclaimer',
+      t: 'Safety grounding note',
+      k: ['training', 'tragedy', 'disclaimer', 'real life', 'certificate', 'game'],
+      r: 'Project 2027 simulates maritime procedures and never depicts real-world tragedies. SOLAS-grounded means modeled on international maritime safety principles—it is an interactive game, not a certified training device.',
+      more: 'External references to SOLAS, Safe Return to Port, and muster drills are linked in the footer.',
+      next: ['SOLAS safety systems', 'Safe Return to Port', 'Muster signal demo']
+    },
+    {
+      id: 'thanks',
+      t: 'Thanks',
+      k: ['thanks', 'thank', 'awesome', 'great', 'nice', 'cool', 'good'],
+      r: 'Glad to help! Ask about any ship system, live radar contact, safety procedure, or prefix your prompt with "search " for a direct Google link.',
+      more: 'You can also ask compound questions like "release date and fleet specs".',
+      next: ['Release date / month / year', 'Current bridge status', 'What is SAT?']
+    }
   ];
 
-  const SUGGESTIONS = ['100x faster targets', 'Safe Return to Port', 'Fleet classes', 'What is SAT?', 'Bridge radar', 'Search SOLAS rules'];
+  // Pre-build inverted token index + trigrams once at boot for sub-millisecond O(1) lookup
+  const invertedIndex = new Map();
+  const trigramIndex = new Map();
+  const uniqueKeywords = new Set();
 
-  const renderSuggestions = () => {
+  const addToMapSet = (map, key, val) => {
+    let s = map.get(key);
+    if (!s) { s = new Set(); map.set(key, s); }
+    s.add(val);
+  };
+
+  KB.forEach((entry, idx) => {
+    const terms = new Set();
+    entry.k.forEach((phrase) => {
+      terms.add(phrase.toLowerCase());
+      phrase.toLowerCase().split(/\s+/).forEach((tok) => {
+        if (tok.length >= 2) {
+          terms.add(tok);
+          expandWord(tok).forEach((exp) => terms.add(exp));
+        }
+      });
+    });
+
+    terms.forEach((term) => {
+      uniqueKeywords.add(term);
+      addToMapSet(invertedIndex, term, idx);
+      if (term.length >= 3 && !term.includes(' ')) {
+        for (let i = 0; i <= term.length - 3; i++) {
+          addToMapSet(trigramIndex, term.slice(i, i + 3), idx);
+        }
+      }
+    });
+  });
+
+  const levenshtein1 = (a, b) => {
+    if (a === b) return true;
+    const la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1 || Math.min(la, lb) < 4) return false;
+    let i = 0, j = 0, diff = 0;
+    while (i < la && j < lb) {
+      if (a[i] === b[j]) { i++; j++; }
+      else {
+        diff++;
+        if (diff > 1) return false;
+        if (la > lb) i++;
+        else if (lb > la) j++;
+        else { i++; j++; }
+      }
+    }
+    return diff + (la - i) + (lb - j) <= 1;
+  };
+
+  const resolveText = (entry) => (typeof entry.r === 'function' ? entry.r() : entry.r);
+
+  let lastEntryId = null;
+
+  const queryEngine = (raw) => {
+    const t0 = performance.now();
+    const low = raw.toLowerCase().trim();
+    const clean = low.replace(/[^\w\s/-]/g, ' ');
+    const tokens = clean.split(/[\s/-]+/).filter((t) => t.length >= 2);
+
+    // Contextual follow-up handling
+    if (/^(tell me more|more|more info|details|expand|explain|why|how|what else)\??$/i.test(low) && lastEntryId) {
+      const prev = KB.find((e) => e.id === lastEntryId);
+      if (prev && prev.more) {
+        return {
+          text: `${prev.t} — more detail:\n${prev.more}`,
+          link: prev.link || null,
+          next: prev.next || ['Release date / month / year', 'Current bridge status'],
+          ms: (performance.now() - t0).toFixed(2)
+        };
+      }
+    }
+
+    const scores = new Map();
+    const bump = (idx, weight) => scores.set(idx, (scores.get(idx) || 0) + weight);
+
+    // 1. Exact phrase boost
+    KB.forEach((entry, idx) => {
+      for (const kw of entry.k) {
+        if (kw.includes(' ') && low.includes(kw)) {
+          bump(idx, 12 + kw.length);
+        } else if (kw.length >= 3 && low === kw) {
+          bump(idx, 20);
+        }
+      }
+    });
+
+    // 2. Inverted token + synonym index + typo tolerance
+    for (const tok of tokens) {
+      const exactSet = invertedIndex.get(tok);
+      if (exactSet) {
+        exactSet.forEach((idx) => bump(idx, 6));
+      } else {
+        // Synonym expansion
+        expandWord(tok).forEach((exp) => {
+          const s = invertedIndex.get(exp);
+          if (s) s.forEach((idx) => bump(idx, exp === tok ? 6 : 3.5));
+        });
+        // Trigram fuzzy fallback for typos
+        if (tok.length >= 4) {
+          const triHits = new Map();
+          for (let i = 0; i <= tok.length - 3; i++) {
+            const set = trigramIndex.get(tok.slice(i, i + 3));
+            if (set) set.forEach((idx) => triHits.set(idx, (triHits.get(idx) || 0) + 1));
+          }
+          triHits.forEach((hits, idx) => {
+            if (hits >= 2) bump(idx, hits * 1.2);
+          });
+          // Edit-distance-1 check for short single-character typos
+          for (const kw of uniqueKeywords) {
+            if (kw.length >= 4 && !kw.includes(' ') && levenshtein1(tok, kw)) {
+              const s = invertedIndex.get(kw);
+              if (s) s.forEach((idx) => bump(idx, 4.5));
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    // Specific boost for direct "current / live" bridge questions
+    if (/(current|live|right now|active|selected)/.test(low) && /(speed|knots|rpm|radar|target|weather|roll|visib|bridge|telegraph)/.test(low)) {
+      const liveIdx = KB.findIndex((e) => e.id === 'live_bridge');
+      if (liveIdx >= 0) bump(liveIdx, 18);
+    }
+
+    // Specific boost for exact release date/month/year questions
+    if (/(release|launch|date|month|moth|year|countdown|days left|when)/.test(low)) {
+      const relIdx = KB.findIndex((e) => e.id === 'release');
+      if (relIdx >= 0) bump(relIdx, 10);
+    }
+
+    const ranked = Array.from(scores.entries())
+      .sort((a, b) => b[1] - a[1])
+      .filter(([, sc]) => sc >= 3.5);
+
+    if (!ranked.length) {
+      return {
+        text: `I didn’t find an exact match for "${raw}". Try asking about the release window (TBA / TBA / 2027), live bridge speed/radar, fleet specs, SOLAS safety, SAT AI, speed targets, or prefix with "search " to query Google.`,
+        link: { href: `https://www.google.com/search?q=${encodeURIComponent('Project 2027 Cruise Ship Simulator ' + raw)}`, label: 'Search Google', external: true },
+        next: ['Release date / month / year', 'Current bridge status', 'SOLAS safety systems'],
+        ms: (performance.now() - t0).toFixed(2)
+      };
+    }
+
+    // Multi-intent synthesis: combine top 2 distinct topics if user asked a compound question
+    const topEntry = KB[ranked[0][0]];
+    const topScore = ranked[0][1];
+    lastEntryId = topEntry.id;
+
+    let answerText = resolveText(topEntry);
+    const isCompound = /\b(and|also|plus|\?.*?\?|&)\b/.test(low) || tokens.length >= 5;
+    if (isCompound && ranked.length > 1 && ranked[1][0] !== ranked[0][0] && ranked[1][1] >= topScore * 0.55) {
+      const second = KB[ranked[1][0]];
+      if (second.id !== 'greet' && second.id !== 'thanks') {
+        answerText = `${topEntry.t}: ${resolveText(topEntry)}\n\n${second.t}: ${resolveText(second)}`;
+      }
+    }
+
+    return {
+      text: answerText,
+      link: topEntry.link || null,
+      next: topEntry.next || ['Release date / month / year', 'What is SAT?', 'Current bridge status'],
+      ms: (performance.now() - t0).toFixed(2)
+    };
+  };
+
+  const DEFAULT_SUGGESTIONS = ['Commands & help', 'Release date / month / year', 'Current bridge status', 'Show Mega Resort', 'Safe Return to Port'];
+
+  const renderSuggestions = (items = DEFAULT_SUGGESTIONS) => {
     const box = byId('prompt-suggestions');
     box.innerHTML = '';
-    SUGGESTIONS.forEach((label) => {
+    items.slice(0, 5).forEach((label) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'suggest-btn';
       b.textContent = label;
-      b.addEventListener('click', () => {
-        if (label === 'Search SOLAS rules') {
-          sendMessage('search SOLAS safe return to port');
-        } else {
-          sendMessage(label);
-        }
-      });
+      b.addEventListener('click', () => sendMessage(label));
       box.appendChild(b);
     });
   };
 
-  const addMessage = (role, text, extraLink = null) => {
+  let chatHistory = [];
+  const saveHistory = () => {
+    try { localStorage.setItem(CHAT_STORE_KEY, JSON.stringify(chatHistory.slice(-24))); } catch (_) {}
+  };
+
+  const addMessage = (role, text, meta = {}, persist = true) => {
     const el = document.createElement('div');
     el.className = `msg ${role}`;
     const body = document.createElement('div');
@@ -3322,6 +4318,14 @@
     if (role === 'bot') {
       const foot = document.createElement('div');
       foot.className = 'msg-footer';
+
+      if (meta.ms !== undefined) {
+        const speed = document.createElement('span');
+        speed.className = 'mono';
+        speed.textContent = `${meta.ms} ms`;
+        foot.appendChild(speed);
+      }
+
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.textContent = 'Copy';
@@ -3332,43 +4336,219 @@
         }).catch(() => {});
       });
       foot.appendChild(copyBtn);
-      if (extraLink) {
+
+      if (meta.link) {
         const a = document.createElement('a');
-        a.href = extraLink.url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = extraLink.label;
+        a.href = meta.link.href;
+        a.textContent = meta.link.label;
+        if (meta.link.external) {
+          a.target = '_blank';
+          a.rel = 'noopener';
+        } else {
+          a.addEventListener('click', () => setDrawerOpen(false));
+        }
         foot.appendChild(a);
       }
+
       el.appendChild(foot);
     }
 
     chatLog.appendChild(el);
     chatLog.scrollTop = chatLog.scrollHeight;
+    if (persist) {
+      chatHistory.push({ role, text, meta });
+      saveHistory();
+    }
   };
 
-  const findBestAnswer = (query) => {
-    const low = query.toLowerCase();
-    const tokens = low.split(/\W+/).filter((t) => t.length >= 2);
-    let best = null;
-    let bestScore = 0;
+  // Live command execution & maritime calculators
+  const runCommandOrCalc = (text, t0) => {
+    const low = text.toLowerCase().trim();
+    const ms = () => (performance.now() - t0).toFixed(2);
 
-    for (const entry of KB) {
-      let score = 0;
-      for (const kw of entry.k) {
-        if (low.includes(kw)) score += kw.length * 2;
-        for (const t of tokens) {
-          if (kw.includes(t) && t.length >= 3) score += t.length;
-        }
-      }
-      if (score > bestScore) {
-        bestScore = score;
-        best = entry;
+    // Search Google
+    if (low.startsWith('search ') || low.startsWith('google ')) {
+      const q = text.replace(/^(search|google)\s+/i, '').trim();
+      return {
+        text: `Ready to search Google for "${q}". Open results directly below.`,
+        link: { href: `https://www.google.com/search?q=${encodeURIComponent(q)}`, label: 'Open Google results', external: true },
+        next: ['Commands & help', 'Release date / month / year'],
+        ms: ms()
+      };
+    }
+
+    // Speed conversion (knots <-> mph / km/h)
+    const spdMatch = low.match(/(\d+(?:\.\d+)?)\s*(knots?|kts?|kn|mph|km\/?h|kph)\s*(?:to|in)?\s*(knots?|kts?|kn|mph|km\/?h|kph)?/);
+    if (spdMatch && (low.includes('to') || low.includes('convert') || low.includes('in ') || /^(?:\d)/.test(low))) {
+      const val = parseFloat(spdMatch[1]);
+      const from = spdMatch[2];
+      if (/^k(n|t)/.test(from)) {
+        return {
+          text: `${val} knots = ${(val * 1.15078).toFixed(2)} mph = ${(val * 1.852).toFixed(2)} km/h = ${(val * 0.51444).toFixed(2)} m/s.`,
+          next: ['Stopping distance 22 knots', 'Current bridge status'],
+          ms: ms()
+        };
+      } else if (from.startsWith('mph')) {
+        return {
+          text: `${val} mph = ${(val / 1.15078).toFixed(2)} knots = ${(val * 1.60934).toFixed(2)} km/h.`,
+          next: ['20 knots to mph', 'Current bridge status'],
+          ms: ms()
+        };
+      } else if (from.startsWith('k')) {
+        return {
+          text: `${val} km/h = ${(val / 1.852).toFixed(2)} knots = ${(val / 1.60934).toFixed(2)} mph.`,
+          next: ['20 knots to mph', 'Current bridge status'],
+          ms: ms()
+        };
       }
     }
-    return best
-      ? best.r
-      : "I have full details on Project 2027's physics, bridge console, fleet classes, crew ranks, SOLAS safety systems, SAT AI, performance targets, and roadmap. For topics outside that, prefix your message with 'search ' to open a Google query.";
+
+    // Distance conversion (nm <-> km / mi)
+    const distMatch = low.match(/(\d+(?:\.\d+)?)\s*(nm|nautical miles?|km|miles?|mi)\s*(?:to|in)\s*(nm|nautical miles?|km|miles?|mi)/);
+    if (distMatch) {
+      const val = parseFloat(distMatch[1]);
+      const from = distMatch[2];
+      if (from.startsWith('n')) {
+        return {
+          text: `${val} NM = ${(val * 1.852).toFixed(2)} km = ${(val * 1.15078).toFixed(2)} statute miles.`,
+          next: ['Current bridge status', 'Bridge radar'],
+          ms: ms()
+        };
+      } else if (from.startsWith('k')) {
+        return {
+          text: `${val} km = ${(val / 1.852).toFixed(2)} NM = ${(val / 1.60934).toFixed(2)} statute miles.`,
+          next: ['12 nm to km', 'Bridge radar'],
+          ms: ms()
+        };
+      } else {
+        return {
+          text: `${val} statute miles = ${(val / 1.15078).toFixed(2)} NM = ${(val * 1.60934).toFixed(2)} km.`,
+          next: ['12 nm to km', 'Bridge radar'],
+          ms: ms()
+        };
+      }
+    }
+
+    // Stopping distance estimator
+    const stopMatch = low.match(/stopping(?:\s+distance)?(?:\s+at)?\s+(\d+(?:\.\d+)?)/);
+    if (stopMatch || (low.includes('stopping distance') && !/\d/.test(low))) {
+      const f = FLEET[activeFleet];
+      const vKn = stopMatch ? parseFloat(stopMatch[1]) : Math.abs(TELEGRAPH[bridgeState.telegraph].kn) || f.kn;
+      const lengths = Math.max(2.5, (vKn / 20) * (f.gt / 100000) * 5.2 + 2.2);
+      const distM = Math.round(lengths * f.lenM);
+      return {
+        text: `Estimated crash-stop distance for ${f.name} at ${vKn.toFixed(1)} kn: ~${distM.toLocaleString()} m (${(distM / 1852).toFixed(2)} NM, ~${lengths.toFixed(1)} ship lengths) assuming full astern propulsion.`,
+        link: { href: '#bridge', label: 'Adjust speed' },
+        next: ['Set speed full ahead', 'Show Mega Resort', 'Current bridge status'],
+        ms: ms()
+      };
+    }
+
+    // Bridge Telegraph commands
+    if (/(set speed|speed to|order|go)\s*(full ahead|full|max)/.test(low) || low === 'full ahead') {
+      bridgeState.telegraph = 'full';
+      qsa('[data-telegraph]').forEach((b) => b.classList.toggle('active', b.dataset.telegraph === 'full'));
+      renderBridge();
+      return { text: 'Engine telegraph set to Full Ahead (21.5 kn, 158 RPM).', link: { href: '#bridge', label: 'View bridge' }, next: ['Stopping distance 21.5', 'Current bridge status'], ms: ms() };
+    }
+    if (/(set speed|speed to|order|go)\s*(half ahead|half)/.test(low) || low === 'half ahead') {
+      bridgeState.telegraph = 'half';
+      qsa('[data-telegraph]').forEach((b) => b.classList.toggle('active', b.dataset.telegraph === 'half'));
+      renderBridge();
+      return { text: 'Engine telegraph set to Half Ahead (14.5 kn, 108 RPM).', link: { href: '#bridge', label: 'View bridge' }, next: ['Current bridge status', 'Set weather gale'], ms: ms() };
+    }
+    if (/(set speed|speed to|order|go)\s*(dead slow|slow)/.test(low) || low === 'dead slow') {
+      bridgeState.telegraph = 'slow';
+      qsa('[data-telegraph]').forEach((b) => b.classList.toggle('active', b.dataset.telegraph === 'slow'));
+      renderBridge();
+      return { text: 'Engine telegraph set to Dead Slow (5.5 kn, 42 RPM). Ready for harbor pilotage.', link: { href: '#bridge', label: 'View bridge' }, next: ['Play muster signal', 'Current bridge status'], ms: ms() };
+    }
+    if (/^(stop engines?|all stop|stop ship)$/.test(low) || /set speed stop/.test(low)) {
+      bridgeState.telegraph = 'stop';
+      qsa('[data-telegraph]').forEach((b) => b.classList.toggle('active', b.dataset.telegraph === 'stop'));
+      renderBridge();
+      return { text: 'Engine telegraph set to Stop (0.0 kn, 0 RPM). Vessel drifting on residual momentum.', link: { href: '#bridge', label: 'View bridge' }, next: ['Set speed half ahead', 'Current bridge status'], ms: ms() };
+    }
+    if (/(full astern|reverse engines?)/.test(low)) {
+      bridgeState.telegraph = 'astern';
+      qsa('[data-telegraph]').forEach((b) => b.classList.toggle('active', b.dataset.telegraph === 'astern'));
+      renderBridge();
+      return { text: 'Engine telegraph ordered Full Astern (-6.5 kn, -64 RPM). High cavitation load.', link: { href: '#bridge', label: 'View bridge' }, next: ['Set speed stop', 'Current bridge status'], ms: ms() };
+    }
+
+    // Weather & stabilizer commands
+    const wxCmd = low.match(/(?:set weather|weather to|turn on|enable|switch to)\s*(calm|moderate|gale|fog|dense fog)/);
+    if (wxCmd) {
+      const k = wxCmd[1].startsWith('fog') || wxCmd[1].startsWith('dense') ? 'fog' : wxCmd[1];
+      bridgeState.weather = k;
+      qsa('[data-weather]').forEach((b) => b.classList.toggle('active', b.dataset.weather === k));
+      renderBridge();
+      return { text: `Sea state updated to ${WEATHER[k].label} (visibility ${WEATHER[k].vis}). ${WEATHER[k].adv}`, link: { href: '#bridge', label: 'View bridge' }, next: ['Stabilizers on', 'Current bridge status'], ms: ms() };
+    }
+    if (/stabilizers?\s*(on|active|enable)/.test(low)) {
+      bridgeState.stabilizers = true;
+      renderBridge();
+      return { text: 'Fin stabilizers deployed. Roll angle reduced by ~52%.', link: { href: '#bridge', label: 'Check roll angle' }, next: ['Current bridge status', 'Stabilizers off'], ms: ms() };
+    }
+    if (/stabilizers?\s*(off|retract|disable)/.test(low)) {
+      bridgeState.stabilizers = false;
+      renderBridge();
+      return { text: 'Fin stabilizers retracted to hull pockets.', link: { href: '#bridge', label: 'Check roll angle' }, next: ['Current bridge status', 'Stabilizers on'], ms: ms() };
+    }
+
+    // Horn & signal commands
+    if (/(play|sound)\s*(muster|emergency|alarm|seven short|horn)/.test(low)) {
+      playMusterSignal();
+      return { text: 'Playing general emergency muster signal (7 short blasts, 1 prolonged blast) via Web Audio.', link: { href: '#safety', label: 'Open signal console' }, next: ['Stop horn', 'Start abandon drill'], ms: ms() };
+    }
+    if (/^(stop horn|stop signal|silence|mute)$/.test(low)) {
+      stopSignal();
+      return { text: 'All sound signals stopped.', next: ['Play muster signal', 'Current bridge status'], ms: ms() };
+    }
+
+    // Fleet & Unit commands
+    const fleetCmd = low.match(/(?:show|select|switch to|inspect)\s*(mega resort|mega|ocean liner|liner|expedition|cruise ship|cruise)/);
+    if (fleetCmd) {
+      const token = fleetCmd[1];
+      const key = token.startsWith('mega') ? 'mega' : token.includes('liner') ? 'liner' : token.startsWith('exp') ? 'expedition' : 'cruise';
+      activeFleet = key;
+      qsa('[data-fleet]').forEach((b) => b.classList.toggle('active', b.dataset.fleet === key));
+      renderFleet();
+      const f = FLEET[key];
+      return { text: `Switched fleet panel to ${f.name}: ${f.lenM} m, ${f.gt.toLocaleString()} GT, ${f.kn} kn, ${f.pax.toLocaleString()} pax / ${f.crew.toLocaleString()} crew (${f.prop}).`, link: { href: '#systems', label: 'View fleet panel' }, next: ['Switch to Imperial', 'Stopping distance 20', 'Inspect MVZ 2'], ms: ms() };
+    }
+    if (/(switch to|use|show)\s*imperial|imperial units?/.test(low) || low === 'imperial') {
+      useImperial = true;
+      renderFleet();
+      return { text: 'Fleet specifications converted to Imperial units (ft / mph).', link: { href: '#systems', label: 'View fleet specs' }, next: ['Switch to Metric', 'Show Mega Resort'], ms: ms() };
+    }
+    if (/(switch to|use|show)\s*metric|metric units?/.test(low) || low === 'metric') {
+      useImperial = false;
+      renderFleet();
+      return { text: 'Fleet specifications converted to Metric units (m / kn).', link: { href: '#systems', label: 'View fleet specs' }, next: ['Switch to Imperial', 'Show Mega Resort'], ms: ms() };
+    }
+
+    // Drill commands
+    const drillCmd = low.match(/(?:start|open|show|run)\s*(muster|fire|flood|breach|abandon)\s*(?:drill)?/);
+    if (drillCmd) {
+      const dMap = { muster: 'muster', fire: 'fire', flood: 'flood', breach: 'flood', abandon: 'abandon' };
+      const k = dMap[drillCmd[1]];
+      renderDrill(k);
+      return { text: `Loaded "${drillCmd[1]}" emergency checklist in section 04: ${DRILLS[k].desc}`, link: { href: '#safety', label: 'Open drill checklist' }, next: ['Play muster signal', 'Safe Return to Port'], ms: ms() };
+    }
+
+    // MVZ Zone inspection commands
+    const zoneCmd = low.match(/(?:inspect|show|open)\s*(?:mvz\s*)?(1|2|3|4|fore|mid-?fwd|mid-?aft|aft)/);
+    if (zoneCmd) {
+      const zMap = { '1': 'fore', fore: 'fore', '2': 'midfwd', midfwd: 'midfwd', 'mid-fwd': 'midfwd', '3': 'midaft', midaft: 'midaft', 'mid-aft': 'midaft', '4': 'aft', aft: 'aft' };
+      const k = zMap[zoneCmd[1]];
+      if (k) {
+        selectZone(k);
+        return { text: `${ZONES[k].title}: ${ZONES[k].desc}`, link: { href: '#systems', label: 'View cross-section' }, next: ['Start fire drill', 'Start flood drill'], ms: ms() };
+      }
+    }
+
+    return null;
   };
 
   const sendMessage = (raw) => {
@@ -3376,15 +4556,17 @@
     if (!text) return;
     addMessage('user', text);
 
-    const low = text.toLowerCase();
-    if (low.startsWith('search ') || low.startsWith('google ')) {
-      const q = text.replace(/^(search|google)\s+/i, '').trim();
-      const url = `https://www.google.com/search?q=${encodeURIComponent(q)}`;
-      addMessage('bot', `Ready to search Google for "${q}". Use the link below to open results in a new tab.`, { url, label: 'Open Google results' });
+    const t0 = performance.now();
+    const cmdRes = runCommandOrCalc(text, t0);
+    if (cmdRes) {
+      addMessage('bot', cmdRes.text, { ms: cmdRes.ms, link: cmdRes.link });
+      if (cmdRes.next) renderSuggestions(cmdRes.next);
       return;
     }
 
-    addMessage('bot', findBestAnswer(text));
+    const res = queryEngine(text);
+    addMessage('bot', res.text, { ms: res.ms, link: res.link });
+    if (res.next) renderSuggestions(res.next);
   };
 
   const setDrawerOpen = (open) => {
@@ -3392,8 +4574,21 @@
     backdrop.classList.toggle('open', open);
     drawer.setAttribute('aria-hidden', String(!open));
     if (open) {
-      if (!chatLog.children.length) addMessage('bot', KB[0].r);
-      setTimeout(() => chatInput.focus(), 60);
+      if (!chatLog.children.length) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CHAT_STORE_KEY) || '[]');
+          if (Array.isArray(saved) && saved.length) {
+            chatHistory = saved;
+            saved.forEach((m) => addMessage(m.role, m.text, m.meta || {}, false));
+          } else {
+            addMessage('bot', KB[0].r, { ms: '0.02' });
+          }
+        } catch (_) {
+          addMessage('bot', KB[0].r, { ms: '0.02' });
+        }
+        renderSuggestions(DEFAULT_SUGGESTIONS);
+      }
+      setTimeout(() => chatInput.focus(), 40);
     }
   };
 
@@ -3401,8 +4596,12 @@
   byId('close-assistant-btn').addEventListener('click', () => setDrawerOpen(false));
   backdrop.addEventListener('click', () => setDrawerOpen(false));
   byId('clear-chat-btn').addEventListener('click', () => {
+    lastEntryId = null;
+    chatHistory = [];
+    try { localStorage.removeItem(CHAT_STORE_KEY); } catch (_) {}
     chatLog.innerHTML = '';
-    addMessage('bot', KB[0].r);
+    addMessage('bot', KB[0].r, { ms: '0.02' });
+    renderSuggestions(DEFAULT_SUGGESTIONS);
   });
 
   chatForm.addEventListener('submit', (e) => {
@@ -3420,7 +4619,7 @@
     }
   });
 
-  renderSuggestions();
+  renderSuggestions(DEFAULT_SUGGESTIONS);
 })();
 </script>
 </body>
