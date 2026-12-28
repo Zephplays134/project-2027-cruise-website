@@ -1,20 +1,98 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = process.env.NODE_ENV === 'production' && process.env.PORT ? Number(process.env.PORT) : 3000;
 const HOST = '0.0.0.0';
 
-app.get(['/', '/index.html'], (_req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+app.disable('x-powered-by');
+
+const htmlPath = path.join(__dirname, 'index.html');
+const imagesDir = path.join(__dirname, 'src', 'assets', 'images');
+
+let cachedHtml = {
+  mtimeMs: 0,
+  raw: Buffer.alloc(0),
+  gzip: Buffer.alloc(0),
+  br: Buffer.alloc(0),
+  etag: ''
+};
+
+function loadHtmlCache() {
+  const stat = fs.statSync(htmlPath);
+  if (stat.mtimeMs === cachedHtml.mtimeMs && cachedHtml.raw.length > 0) {
+    return cachedHtml;
+  }
+  const raw = fs.readFileSync(htmlPath);
+  const gzip = zlib.gzipSync(raw, { level: zlib.constants.Z_BEST_COMPRESSION });
+  const br = zlib.brotliCompressSync(raw, {
+    params: {
+      [zlib.constants.BROTLI_PARAM_QUALITY]: 6
+    }
+  });
+  const etag = `W/"${raw.length.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+  cachedHtml = { mtimeMs: stat.mtimeMs, raw, gzip, br, etag };
+  return cachedHtml;
+}
+
+// Warm cache at boot for sub-millisecond TTFB
+loadHtmlCache();
+
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  next();
 });
 
-app.use((_req, res) => {
-  res.status(404).sendFile(path.join(__dirname, 'index.html'));
+app.use(
+  '/src/assets/images',
+  express.static(imagesDir, {
+    immutable: true,
+    maxAge: '365d',
+    etag: true,
+    lastModified: true,
+    dotfiles: 'ignore'
+  })
+);
+
+function sendOptimizedHtml(req, res, statusCode = 200) {
+  const entry = loadHtmlCache();
+  res.status(statusCode);
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=60, stale-while-revalidate=600');
+  res.setHeader('Vary', 'Accept-Encoding');
+  res.setHeader('ETag', entry.etag);
+
+  if (statusCode === 200 && req.headers['if-none-match'] === entry.etag) {
+    res.status(304).end();
+    return;
+  }
+
+  const accept = String(req.headers['accept-encoding'] || '');
+  if (accept.includes('br')) {
+    res.setHeader('Content-Encoding', 'br');
+    res.end(entry.br);
+  } else if (accept.includes('gzip')) {
+    res.setHeader('Content-Encoding', 'gzip');
+    res.end(entry.gzip);
+  } else {
+    res.end(entry.raw);
+  }
+}
+
+app.get(['/', '/index.html'], (req, res) => {
+  sendOptimizedHtml(req, res, 200);
+});
+
+app.use((req, res) => {
+  sendOptimizedHtml(req, res, 404);
 });
 
 app.listen(PORT, HOST, () => {
